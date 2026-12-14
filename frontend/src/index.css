@@ -1,32 +1,39 @@
 ﻿@import "tailwindcss";
 :root {
-  --bg-color: #07090e;
-  --text-color: #ffffff;
-  --accent-grey: #444444;
-  --light-grey: #b3b3b3;
+  --bg-color: #000000;
+  --surface-color: #0a0a0a;
+  --surface-elevated: #111111;
+  --text-color: #ededed;
+  --accent-grey: #888888;
+  --light-grey: #a1a1aa;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --border-hairline-hover: rgba(255, 255, 255, 0.22);
 
-  /* TriOptus Brand 3D Depth Shadows */
-  --trioptus-blue: #1d4ed8;
-  --trioptus-cyan: #0ea5e9;
-  --trioptus-mint: #10b981;
-  --glow-shadow: 0 20px 45px -8px rgba(0, 0, 0, 0.7), 
-                 0 8px 16px -4px rgba(0, 0, 0, 0.5);
-  --glow-shadow-hover: 0 28px 56px -10px rgba(0, 0, 0, 0.8), 
-                       0 12px 24px -4px rgba(0, 0, 0, 0.6);
+  --trioptus-blue: #0070f3;
+  --trioptus-cyan: #38bdf8;
+  --trioptus-mint: #50e3c2;
+  --glow-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85);
+  --glow-shadow-hover: 0 24px 54px -12px rgba(0, 0, 0, 0.95);
 }
 html {
   overflow-x: hidden;
   width: 100%;
+  background-color: #000000;
 }
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   margin: 0;
   overflow-x: hidden;
   width: 100%;
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+}
+code, pre, .font-mono {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 .glass-panel-legacy {
   background: #0d111c;
@@ -62,63 +69,38 @@ body {
   background: #555;
 }
 /* ==========================================================================
-   Vyoma 3D Card Architecture (Solid Depth & Physical Elevation)
-   Replaces glassmorphism with tactile, opaque 3D cards
+   Vercel Geist Card Architecture (Pure Void, 1px Hairline Borders & Precision)
    ========================================================================== */
 :root {
-  --card-3d-bg: #0c101b;
-  --card-3d-gradient: linear-gradient(168deg, #151e31 0%, #0d121f 55%, #080c15 100%);
-  --card-3d-border-top: rgba(255, 255, 255, 0.24);
-  --card-3d-border-left: rgba(255, 255, 255, 0.12);
-  --card-3d-border-right: rgba(0, 0, 0, 0.55);
-  --card-3d-border-bottom: rgba(0, 0, 0, 0.9);
-  --card-3d-shadow: 
-    0 18px 40px -6px rgba(0, 0, 0, 0.85),
-    0 8px 18px -2px rgba(0, 0, 0, 0.6),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -2.5px 4px rgba(0, 0, 0, 0.65);
-  --card-3d-shadow-hover: 
-    0 30px 70px -10px rgba(0, 0, 0, 0.95),
-    0 14px 28px -4px rgba(0, 0, 0, 0.75),
-    0 0 30px -4px rgba(14, 165, 233, 0.22),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
-    inset 0 -2.5px 4px rgba(0, 0, 0, 0.7);
+  --card-3d-bg: #0a0a0a;
+  --card-3d-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
+  --card-3d-border: rgba(255, 255, 255, 0.1);
+  --card-3d-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --card-3d-shadow-hover: 0 12px 36px rgba(0, 0, 0, 0.75);
 }
 
 .card-3d,
 .three-d-card,
 .glass-panel {
-  /* Solid 3D card surface with physically rendered bevels & drop shadows */
   background: var(--card-3d-bg);
   background-image: var(--card-3d-gradient);
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-style: solid !important;
-  border-width: 1.5px 1.5px 2.5px 1.5px !important;
-  border-top-color: var(--card-3d-border-top) !important;
-  border-left-color: var(--card-3d-border-left) !important;
-  border-right-color: var(--card-3d-border-right) !important;
-  border-bottom-color: var(--card-3d-border-bottom) !important;
+  border: 1px solid var(--card-3d-border) !important;
   box-shadow: var(--card-3d-shadow) !important;
   position: relative;
   overflow: hidden;
-  transform: translateZ(0); /* Hardware acceleration */
-  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), 
-              box-shadow 0.35s cubic-bezier(0.23, 1, 0.32, 1), 
-              border-color 0.35s ease, 
-              background 0.35s ease;
+  transform: translateZ(0);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .glass-panel:hover,
 .card-3d:hover,
 .three-d-card:hover {
-  background: #0f1423;
-  background-image: linear-gradient(168deg, #1b263e 0%, #101626 55%, #0a0e19 100%);
-  transform: translateY(-6px) translateZ(0);
-  border-top-color: rgba(56, 189, 248, 0.6) !important;
-  border-left-color: rgba(255, 255, 255, 0.22) !important;
-  border-right-color: rgba(0, 0, 0, 0.65) !important;
-  border-bottom-color: rgba(0, 0, 0, 0.95) !important;
+  background: #0f0f0f;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 100%);
+  transform: translateY(-2px) translateZ(0);
+  border-color: rgba(255, 255, 255, 0.24) !important;
   box-shadow: var(--card-3d-shadow-hover) !important;
 }
 
@@ -128,10 +110,10 @@ body {
   content: '';
   position: absolute;
   top: 0;
-  left: 4%;
-  right: 4%;
+  left: 0;
+  right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), rgba(56, 189, 248, 0.35), rgba(255, 255, 255, 0.25), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
   pointer-events: none;
 }
 
@@ -142,7 +124,7 @@ body {
   z-index: 1;
 }
 
-/* Global Torch Effect — TriOptus Cyan & Emerald Aura */
+/* Global Subtle Cursor Spotlight */
 .global-torch {
   position: fixed;
   top: 0;
@@ -152,15 +134,14 @@ body {
   pointer-events: none;
   z-index: 9999;
   background: radial-gradient(
-    800px circle at var(--global-mouse-x, 50vw) var(--global-mouse-y, 50vh),
-    rgba(14, 165, 233, 0.04) 0%,
-    rgba(16, 185, 129, 0.02) 40%,
-    transparent 70%
+    650px circle at var(--global-mouse-x, 50vw) var(--global-mouse-y, 50vh),
+    rgba(255, 255, 255, 0.025) 0%,
+    transparent 65%
   );
   will-change: background;
 }
 
-/* TriOptus Ambient Depth Blobs */
+/* Vercel Architectural Grid + Grainy Gradient Backdrop */
 .bg-blobs {
   position: fixed;
   top: 0;
@@ -169,115 +150,87 @@ body {
   height: 100vh;
   z-index: -1;
   overflow: hidden;
-  background: #080b11;
+  background: #000000;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 50% -10%, rgba(56, 189, 248, 0.14), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 85% 20%, rgba(121, 40, 202, 0.12), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 15% 80%, rgba(0, 112, 243, 0.1), transparent 60%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
   transform: translateZ(0);
 }
 
-.blob-1 {
+.bg-blobs::after,
+.grain-gradient::after {
+  content: '';
   position: absolute;
-  top: -20%;
-  left: -10%;
-  width: 75vw;
-  height: 75vw;
-  background: radial-gradient(circle, rgba(29, 78, 216, 0.22) 0%, transparent 65%);
-  border-radius: 50%;
-  animation: blob-float 22s infinite alternate ease-in-out;
-  will-change: transform;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.075;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
 }
 
-.blob-2 {
-  position: absolute;
-  bottom: -20%;
-  right: -10%;
-  width: 80vw;
-  height: 80vw;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.18) 0%, transparent 65%);
-  border-radius: 50%;
-  animation: blob-float 26s infinite alternate-reverse ease-in-out;
-  will-change: transform;
+.grain-gradient {
+  position: relative;
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 0%, rgba(0, 112, 243, 0.18), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 75% 25%, rgba(121, 40, 202, 0.14), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 25% 30%, rgba(16, 185, 129, 0.09), transparent 65%),
+    #000000;
 }
 
+.blob-1,
+.blob-2,
 .blob-3 {
-  position: absolute;
-  top: 35%;
-  left: 35%;
-  width: 55vw;
-  height: 55vw;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 60%);
-  border-radius: 50%;
-  animation: blob-float 20s infinite alternate ease-in-out;
-  will-change: transform;
+  display: none;
 }
 
-@keyframes blob-float {
-  0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-  100% { transform: translate3d(8%, 8%, 0) scale(1.1) rotate(5deg); }
+.vercel-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* 3D Tactile Pill Menu */
+/* Solid Vercel Pill Control (No Glassmorphism) */
 .pill-3d,
 .glass-pill {
-  background: #141b2a;
-  background-image: linear-gradient(180deg, #1e283d 0%, #111726 100%);
+  background: #0a0a0a;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.28);
-  border-left: 1.5px solid rgba(255, 255, 255, 0.16);
-  border-right: 1px solid rgba(0, 0, 0, 0.45);
-  border-bottom: 2px solid rgba(0, 0, 0, 0.75);
-  border-radius: 50px;
-  box-shadow: 
-    0 4px 12px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  color: #e2e8f0;
-  transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  color: #a1a1aa;
+  transition: all 0.2s ease;
   cursor: pointer;
   position: relative;
+  overflow: hidden;
   text-decoration: none;
 }
 
 .glass-pill:hover,
 .pill-3d:hover {
-  background: #192336;
-  background-image: linear-gradient(180deg, #25334d 0%, #151f31 100%);
-  border-top-color: #38bdf8;
-  border-left-color: rgba(56, 189, 248, 0.5);
-  border-right-color: rgba(0, 0, 0, 0.55);
-  border-bottom-color: rgba(0, 0, 0, 0.9);
-  color: #38bdf8;
-  box-shadow: 
-    0 8px 20px rgba(0, 0, 0, 0.65),
-    0 0 14px rgba(56, 189, 248, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
 }
 
 .glass-pill:active,
 .pill-3d:active {
-  transform: translateY(1px);
-  border-bottom-width: 1px;
-  box-shadow: 
-    0 2px 6px rgba(0, 0, 0, 0.6),
-    inset 0 1px 3px rgba(0, 0, 0, 0.6);
+  transform: scale(0.98);
 }
 
 .pill-3d-active,
 .glass-pill-active {
-  background: #0284c7;
-  background-image: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border-top: 1.5px solid #7dd3fc;
-  border-left: 1.5px solid #38bdf8;
-  border-right: 1px solid rgba(0, 0, 0, 0.35);
-  border-bottom: 2px solid #075985;
-  border-radius: 50px;
-  color: #ffffff;
-  box-shadow: 
-    0 6px 18px rgba(2, 132, 199, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transform: translateY(-1px);
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 9999px;
+  color: #000000;
+  font-weight: 600;
 }
 
 /* ===== EXACT TRIOPTUS FLOATING WATER DYNAMIC ISLAND MENU ===== */
@@ -469,26 +422,15 @@ body {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
-/* 3D Tactile Push Button */
+/* Solid Vercel Action Button */
 .btn-3d,
 .glass-btn {
-  background: #141a28;
-  background-image: linear-gradient(180deg, #1e273b 0%, #111724 100%);
+  background: #0a0a0a;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-style: solid;
-  border-width: 1.5px 1.5px 3px 1.5px;
-  border-top-color: rgba(255, 255, 255, 0.3);
-  border-left-color: rgba(255, 255, 255, 0.15);
-  border-right-color: rgba(0, 0, 0, 0.5);
-  border-bottom-color: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 9999px;
-  box-shadow: 
-    0 8px 20px -3px rgba(0, 0, 0, 0.7), 
-    0 3px 8px -1px rgba(0, 0, 0, 0.5),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.2),
-    inset 0 -1.5px 0 rgba(0, 0, 0, 0.5);
-  transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: all 0.2s ease;
   cursor: pointer;
   color: white;
   position: relative;
@@ -497,26 +439,22 @@ body {
 
 .btn-3d:hover,
 .glass-btn:hover {
-  background: #192134;
-  background-image: linear-gradient(180deg, #27344e 0%, #151d2d 100%);
-  border-top-color: rgba(56, 189, 248, 0.8);
-  border-left-color: rgba(56, 189, 248, 0.4);
-  border-right-color: rgba(0, 0, 0, 0.6);
-  border-bottom-color: rgba(0, 0, 0, 0.95);
-  box-shadow: 
-    0 14px 28px -4px rgba(0, 0, 0, 0.8), 
-    0 0 18px rgba(14, 165, 233, 0.35),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.35);
-  transform: translateY(-2px);
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 .btn-3d:active,
 .glass-btn:active {
-  transform: translateY(2px);
-  border-bottom-width: 1.5px;
-  box-shadow: 
-    0 3px 8px rgba(0, 0, 0, 0.6), 
-    inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  transform: scale(0.98);
+}
+
+/* Solid Surface for Popovers, Modals & Overlays (No Glassmorphism) */
+.liquid-glass {
+  background: #0a0a0a;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
 }
 
 /* Live Cursor Styles */

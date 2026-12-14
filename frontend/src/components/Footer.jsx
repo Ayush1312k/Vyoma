@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Shield, X, ExternalLink, Code2, Heart } from 'lucide-react';
+import { Shield, X } from 'lucide-react';
 import GithubIcon from './GithubIcon';
 
 export const PrivacyPolicyModal = ({ isOpen, onClose }) => {
@@ -21,7 +21,7 @@ export const PrivacyPolicyModal = ({ isOpen, onClose }) => {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-        className="relative z-10 w-[calc(100vw-2rem)] max-w-2xl glass-panel rounded-2xl sm:rounded-3xl p-5 sm:p-8 max-h-[85vh] overflow-y-auto shadow-2xl"
+        className="relative z-10 w-[calc(100vw-2rem)] max-w-2xl bg-[#0a0a0a] border border-white/15 rounded-2xl sm:rounded-3xl p-5 sm:p-8 max-h-[85vh] overflow-y-auto shadow-2xl"
       >
         <div className="flex items-start justify-between border-b border-white/10 pb-4 mb-6">
           <div className="flex items-center gap-3">
@@ -45,7 +45,7 @@ export const PrivacyPolicyModal = ({ isOpen, onClose }) => {
           <div>
             <h3 className="text-base font-semibold text-white mb-2">1. Overview</h3>
             <p>
-              Welcome to Vyoma (DevAssembly). We respect your privacy and are committed to protecting your personal data. 
+              Welcome to Vyoma. We respect your privacy and are committed to protecting your personal data.
               This policy explains how we handle technical information, code sessions, and collaboration data across our real-time platform.
             </p>
           </div>
@@ -55,33 +55,33 @@ export const PrivacyPolicyModal = ({ isOpen, onClose }) => {
             <ul className="list-disc list-inside space-y-1.5 text-gray-400">
               <li><strong className="text-gray-200">Public Profile Data:</strong> Display name, developer bio, social links (GitHub, LinkedIn), skills, and project credits.</li>
               <li><strong className="text-gray-200">Real-Time Workspace Sessions:</strong> Live code changes, multi-cursor positions, and ephemeral chat messages exchanged in collaboration rooms.</li>
-              <li><strong className="text-gray-200">Local Device Storage:</strong> We use your browser's local storage exclusively for persisting UI preferences (e.g. view mode switcher, editor themes).</li>
+              <li><strong className="text-gray-200">Local Device Storage:</strong> We use your browser&apos;s local storage exclusively for persisting UI preferences (e.g. view mode switcher, editor themes).</li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-base font-semibold text-white mb-2">3. Zero Payment Processing & Third-Party Sharing</h3>
+            <h3 className="text-base font-semibold text-white mb-2">3. Zero Payment Processing &amp; Third-Party Sharing</h3>
             <p>
               Vyoma operates as an open collaboration ecosystem. We do not store or process payment card data, and no sensitive payment gateways are integrated. We never sell, lease, or monetize your code or personal information to third parties.
             </p>
           </div>
 
           <div>
-            <h3 className="text-base font-semibold text-white mb-2">4. WebRTC & Voice Communications</h3>
+            <h3 className="text-base font-semibold text-white mb-2">4. WebRTC &amp; Voice Communications</h3>
             <p>
               In-room voice chat is established peer-to-peer using WebRTC protocols. Voice streams are encrypted in transit and are not recorded or archived on our servers.
             </p>
           </div>
 
           <div>
-            <h3 className="text-base font-semibold text-white mb-2">5. Open Source & Demo Data Notice</h3>
+            <h3 className="text-base font-semibold text-white mb-2">5. Open Source &amp; Demo Data Notice</h3>
             <p>
               Certain profiles labeled with the <span className="text-amber-400 font-bold">[DEMO]</span> tag are fictitious demonstration profiles generated solely to illustrate platform features, talent discovery, and workspace collaboration.
             </p>
           </div>
 
           <div>
-            <h3 className="text-base font-semibold text-white mb-2">6. Contact & Data Controller</h3>
+            <h3 className="text-base font-semibold text-white mb-2">6. Contact &amp; Data Controller</h3>
             <p>
               For privacy inquiries, questions, or data requests, please contact the developer at:
               <br />
@@ -108,61 +108,70 @@ const Footer = () => {
 
   return (
     <>
-      <footer className="w-full border-t border-white/10 bg-[#050508] py-8 sm:py-12 px-4 sm:px-8 md:px-16 relative z-10 font-sans mt-auto">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
-          {/* Logo & Copyright */}
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
-            <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 flex items-center justify-center">
-                <img
-                  src="/logo-mark-cyan.png"
-                  alt="Vyoma Logo"
-                  className="w-full h-full object-contain filter drop-shadow-[0_0_8px_rgba(34,211,238,0.5)] group-hover:scale-105 transition-transform"
-                />
-              </div>
-              <span className="text-lg font-bold tracking-widest text-white uppercase group-hover:text-cyan-400 transition-colors">
-                VYOMA
-              </span>
-            </Link>
-            <div className="sm:border-l sm:border-white/10 sm:pl-4">
-              <p className="text-xs text-gray-400">
-                © {new Date().getFullYear()} Vyoma. Built by Ayush Kumar. All rights reserved.
+      <footer className="w-full border-t border-white/10 bg-black py-12 sm:py-16 px-4 sm:px-6 relative z-10 mt-auto">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+            {/* Brand Column */}
+            <div className="md:col-span-2 space-y-4">
+              <Link to="/" className="inline-flex items-center gap-2.5 group">
+                <div className="w-7 h-7 flex items-center justify-center shrink-0">
+                  <img
+                    src="/logo-mark-cyan.png"
+                    alt="Vyoma Logo"
+                    className="w-full h-full object-contain filter drop-shadow-[0_0_8px_rgba(34,211,238,0.5)] group-hover:scale-105 transition-transform"
+                  />
+                </div>
+                <span className="text-base font-semibold tracking-tight text-white">
+                  Vyoma
+                </span>
+              </Link>
+              <p className="text-sm text-zinc-400 max-w-sm leading-relaxed">
+                Real-time collaborative coding, sandboxed execution, and developer marketplace.
               </p>
-              <p className="text-[11px] text-gray-600 mt-0.5">
-                Real-Time Collaborative Coding & Developer Network • Vadodara, India
-              </p>
+            </div>
+
+            {/* Platform Links */}
+            <div>
+              <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-3">Platform</h4>
+              <ul className="space-y-2 text-sm text-zinc-400">
+                <li><Link to="/projects" className="hover:text-white transition-colors">Live Rooms</Link></li>
+                <li><Link to="/create" className="hover:text-white transition-colors">Workspace</Link></li>
+                <li><Link to="/marketplace" className="hover:text-white transition-colors">Marketplace</Link></li>
+                <li><Link to="/hall-of-fame" className="hover:text-white transition-colors">Hall of Fame</Link></li>
+              </ul>
+            </div>
+
+            {/* Ecosystem Links */}
+            <div>
+              <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-3">Ecosystem</h4>
+              <ul className="space-y-2 text-sm text-zinc-400">
+                <li><Link to="/hire" className="hover:text-white transition-colors">Talent Network</Link></li>
+                <li><Link to="/chat" className="hover:text-white transition-colors">Messages</Link></li>
+                <li>
+                  <button
+                    onClick={() => setPrivacyOpen(true)}
+                    className="hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Shield size={13} className="text-zinc-400" /> Privacy Policy
+                  </button>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/Ayush1312k"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <GithubIcon size={14} /> GitHub
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
 
-          {/* Navigation & Links */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs text-gray-400">
-            <Link to="/projects" className="hover:text-cyan-400 transition-colors">
-              Projects
-            </Link>
-            <Link to="/hall-of-fame" className="hover:text-cyan-400 transition-colors">
-              Hall of Fame
-            </Link>
-            <Link to="/hire" className="hover:text-cyan-400 transition-colors">
-              Talent
-            </Link>
-            <Link to="/chat" className="hover:text-cyan-400 transition-colors">
-              Messages
-            </Link>
-            <button
-              onClick={() => setPrivacyOpen(true)}
-              className="text-gray-400 hover:text-white flex items-center gap-1.5 transition-colors underline-offset-4 hover:underline"
-            >
-              <Shield size={12} className="text-cyan-400" /> Privacy Policy
-            </button>
-            <a
-              href="https://github.com/Ayush1312k"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white transition-colors"
-              title="Ayush Kumar GitHub"
-            >
-              <GithubIcon size={16} />
-            </a>
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <p>© {new Date().getFullYear()} Vyoma. All rights reserved.</p>
+            <p>Built by Ayush Kumar</p>
           </div>
         </div>
       </footer>
