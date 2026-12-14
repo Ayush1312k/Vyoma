@@ -45,7 +45,7 @@ export const PrivacyPolicyModal = ({ isOpen, onClose }) => {
           <div>
             <h3 className="text-base font-semibold text-white mb-2">1. Overview</h3>
             <p>
-              Welcome to Vyoma (DevAssembly). We respect your privacy and are committed to protecting your personal data. 
+              Welcome to Vyoma. We respect your privacy and are committed to protecting your personal data. 
               This policy explains how we handle technical information, code sessions, and collaboration data across our real-time platform.
             </p>
           </div>
@@ -129,12 +129,8 @@ const Footer = () => {
                 </span>
               </Link>
               <p className="text-sm text-zinc-400 max-w-sm leading-relaxed">
-                Real-time collaborative coding, sandboxed execution, and developer marketplace infrastructure. Built by Ayush Kumar.
+                Real-time collaborative coding, sandboxed execution, and developer marketplace.
               </p>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-[#0a0a0a] text-xs text-zinc-300">
-                <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span>All systems normal</span>
-              </div>
             </div>
 
             {/* Platform Links */}
@@ -177,8 +173,8 @@ const Footer = () => {
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-            <p>© {new Date().getFullYear()} Vyoma (DevAssembly). All rights reserved.</p>
-            <p>Vadodara, India • Real-Time Collaborative Engineering</p>
+            <p>© {new Date().getFullYear()} Vyoma. All rights reserved.</p>
+            <p>Built by Ayush Kumar</p>
           </div>
         </div>
       </footer>

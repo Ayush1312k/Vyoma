@@ -45,10 +45,8 @@ const Navbar = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
-          scrolled
-            ? 'bg-black/85 backdrop-blur-xl border-b border-white/10'
-            : 'bg-black/60 backdrop-blur-md border-b border-white/[0.06]'
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 bg-black border-b ${
+          scrolled ? 'border-white/15' : 'border-white/10'
         }`}
       >
         <nav
@@ -69,9 +67,6 @@ const Navbar = () => {
             </svg>
             <span className="text-sm font-semibold tracking-tight text-white">
               Vyoma
-            </span>
-            <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 border border-white/10 rounded-md bg-white/[0.03]">
-              DEV
             </span>
           </Link>
 
