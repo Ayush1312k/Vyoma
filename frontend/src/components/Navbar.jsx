@@ -1,38 +1,59 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Code2, Users, User, ChevronDown, Menu, X, MessageSquare, Briefcase, Award, Bell, ArrowLeftRight, Settings, ShoppingBag } from 'lucide-react';
+import {
+  Code2,
+  Users,
+  User,
+  ChevronDown,
+  Menu,
+  X,
+  MessageSquare,
+  Briefcase,
+  Award,
+  Bell,
+  ArrowLeftRight,
+  Settings,
+  ShoppingBag,
+  Home as HomeIcon,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { API_URL } from '../config';
 
+const MORPH_SPRING = {
+  type: 'spring',
+  stiffness: 420,
+  damping: 34,
+  mass: 0.85,
+};
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activePanel, setActivePanel] = useState(null); // null | 'notifications' | 'profile' | 'mobile'
   const location = useLocation();
   const { user, toggleViewMode } = useAuth();
   const isEmployer = user?.accountType === 'employer';
   const [notifications, setNotifications] = useState([]);
-  const [notifOpen, setNotifOpen] = useState(false);
+  const navRef = useRef(null);
 
   useEffect(() => {
     fetch(`${API_URL}/api/notifications`, {
-      headers: { 'Authorization': `Bearer ${localStorage.getItem('da_token')}` }
+      headers: { Authorization: `Bearer ${localStorage.getItem('da_token')}` },
     })
-    .then(res => res.json())
-    .then(data => {
-      if (data.notifications) setNotifications(data.notifications);
-    })
-    .catch(() => {});
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.notifications) setNotifications(data.notifications);
+      })
+      .catch(() => {});
   }, []);
 
   const handleReadNotifications = () => {
-    if (notifications.some(n => !n.read)) {
+    if (notifications.some((n) => !n.read)) {
       fetch(`${API_URL}/api/notifications/read`, {
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${localStorage.getItem('da_token')}` }
+        headers: { Authorization: `Bearer ${localStorage.getItem('da_token')}` },
       }).catch(() => {});
-      setNotifications(notifications.map(n => ({ ...n, read: true })));
+      setNotifications(notifications.map((n) => ({ ...n, read: true })));
     }
   };
 
@@ -42,439 +63,421 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setActivePanel(null);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActivePanel(null);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  const togglePanel = (panel) => {
+    setActivePanel((prev) => {
+      const next = prev === panel ? null : panel;
+      if (next === 'notifications') handleReadNotifications();
+      return next;
+    });
+  };
+
+  const navItems = [
+    { to: '/', label: 'Home', icon: HomeIcon, iconColor: 'text-zinc-300' },
+    { to: '/projects', label: 'Live Rooms', icon: Code2, iconColor: 'text-sky-400' },
+    { to: '/hall-of-fame', label: 'Hall of Fame', icon: Award, iconColor: 'text-amber-400' },
+    { to: '/marketplace', label: 'Marketplace', icon: ShoppingBag, iconColor: 'text-emerald-400' },
+    { to: '/create', label: 'Workspace', icon: Code2, iconColor: 'text-purple-400' },
+    { to: '/chat', label: 'Messages', icon: MessageSquare, iconColor: 'text-emerald-400' },
+  ];
+
+  const unreadCount = notifications.filter((n) => !n.read).length;
+  const isExpanded = activePanel !== null;
+
   return (
-    <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 bg-black border-b ${
-          scrolled ? 'border-white/15' : 'border-white/10'
+    <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none flex justify-center px-3 sm:px-5 pt-3">
+      <motion.nav
+        ref={navRef}
+        layout
+        transition={MORPH_SPRING}
+        aria-label="Main navigation"
+        className={`pointer-events-auto bg-[#0a0a0a] border transition-colors duration-200 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.85)] ${
+          isExpanded
+            ? 'w-full max-w-[680px] rounded-[26px] border-white/20'
+            : scrolled
+              ? 'w-auto max-w-[calc(100vw-1.5rem)] rounded-full border-white/20'
+              : 'w-auto max-w-[calc(100vw-1.5rem)] rounded-full border-white/12'
         }`}
       >
-        <nav
-          aria-label="Main navigation"
-          className="max-w-7xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between gap-4"
+        {/* Top Compact Morph Bar */}
+        <motion.div
+          layout="position"
+          transition={MORPH_SPRING}
+          className={`flex items-center justify-between gap-2 sm:gap-3 ${
+            isExpanded ? 'px-4 py-3 border-b border-white/10' : 'px-3 sm:px-4 py-1.5'
+          }`}
         >
-          {/* Left: Vercel-inspired Triangle Mark + Vyoma Wordmark */}
-          <Link to="/" className="flex items-center gap-2.5 group shrink-0">
+          {/* Left: Vyoma Brand */}
+          <Link
+            to="/"
+            onClick={() => setActivePanel(null)}
+            className="flex items-center gap-2 pl-1 pr-2 py-1 group shrink-0 whitespace-nowrap"
+          >
             <svg
               aria-hidden="true"
-              width="20"
-              height="18"
+              width="16"
+              height="14"
               viewBox="0 0 76 65"
               fill="none"
               className="text-white group-hover:scale-105 transition-transform duration-200"
             >
               <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="currentColor" />
             </svg>
-            <span className="text-sm font-semibold tracking-tight text-white">
-              Vyoma
-            </span>
+            <span className="text-sm font-semibold tracking-tight text-white">Vyoma</span>
           </Link>
 
-          {/* Center: Clean Vercel-style Nav Links */}
-          <div className="hidden lg:flex items-center gap-1">
-            <Link
-              to="/"
-              className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
-                location.pathname === '/'
-                  ? 'text-white bg-white/10'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              Home
-            </Link>
+          {/* Center: Desktop Morphing Pill Links */}
+          {!isExpanded && (
+            <div className="hidden lg:flex items-center gap-0.5">
+              {navItems.map((item) => {
+                const isActive = location.pathname === item.to;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setActivePanel(null)}
+                    className={`relative px-3 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors ${
+                      isActive ? 'text-black font-semibold' : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="morph-nav-pill"
+                        transition={MORPH_SPRING}
+                        className="absolute inset-0 bg-white rounded-full"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
 
-            <Link
-              to="/projects"
-              className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
-                location.pathname === '/projects'
-                  ? 'text-white bg-white/10'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              Live Rooms
-            </Link>
+          {/* Right: Action Controls */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            {!isExpanded && (
+              <>
+                <button
+                  onClick={toggleViewMode}
+                  className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium text-zinc-300 border border-white/10 bg-[#111111] hover:border-white/25 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+                  title="Toggle between Developer and Employer perspective"
+                >
+                  <ArrowLeftRight size={12} className="text-zinc-400" />
+                  <span>{isEmployer ? 'Employer' : 'Developer'}</span>
+                </button>
 
-            <Link
-              to="/hall-of-fame"
-              className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
-                location.pathname === '/hall-of-fame'
-                  ? 'text-white bg-white/10'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              Hall of Fame
-            </Link>
+                <Link
+                  to="/hire"
+                  onClick={() => setActivePanel(null)}
+                  className={`hidden sm:inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                    location.pathname === '/hire'
+                      ? 'bg-white text-black'
+                      : 'bg-zinc-100 text-black hover:bg-white'
+                  }`}
+                >
+                  {isEmployer ? 'Hire Talent' : 'Talent Network'}
+                </Link>
+              </>
+            )}
 
-            <Link
-              to="/marketplace"
-              className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
-                location.pathname === '/marketplace'
-                  ? 'text-white bg-white/10'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              Marketplace
-            </Link>
-
-            <Link
-              to="/create"
-              className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
-                location.pathname === '/create'
-                  ? 'text-white bg-white/10'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              Workspace
-            </Link>
-
-            <Link
-              to="/chat"
-              className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
-                location.pathname === '/chat'
-                  ? 'text-white bg-white/10'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              Messages
-            </Link>
-          </div>
-
-          {/* Right: Monochrome & Liquid Glass Action Controls */}
-          <div className="flex items-center gap-2 shrink-0">
+            {/* Notifications Toggle */}
             <button
-              onClick={toggleViewMode}
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-zinc-300 border border-white/10 bg-[#0a0a0a] hover:border-white/25 hover:text-white transition-colors cursor-pointer"
-              title="Toggle between Developer and Employer perspective"
+              onClick={() => togglePanel('notifications')}
+              className={`w-8 h-8 rounded-full relative flex items-center justify-center border transition-colors cursor-pointer ${
+                activePanel === 'notifications'
+                  ? 'bg-white text-black border-white'
+                  : 'bg-[#111111] text-zinc-300 border-white/10 hover:border-white/25 hover:text-white'
+              }`}
+              title="Notifications"
+              aria-label="Notifications"
             >
-              <ArrowLeftRight size={12} className="text-zinc-400" />
-              <span>{isEmployer ? 'Employer' : 'Developer'}</span>
+              <Bell size={14} />
+              {unreadCount > 0 && (
+                <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-sky-400 rounded-full animate-pulse" />
+              )}
             </button>
 
-            <Link
-              to="/hire"
-              className={`hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
-                location.pathname === '/hire'
-                  ? 'bg-white text-black font-semibold'
-                  : 'bg-white text-black hover:bg-zinc-200 font-semibold'
+            {/* Profile Toggle */}
+            <button
+              onClick={() => togglePanel('profile')}
+              aria-label="User menu"
+              aria-expanded={activePanel === 'profile'}
+              className={`py-1 pl-1 pr-2.5 rounded-full flex items-center gap-1.5 border transition-colors whitespace-nowrap cursor-pointer ${
+                activePanel === 'profile'
+                  ? 'bg-white text-black border-white'
+                  : 'bg-[#111111] text-zinc-200 border-white/10 hover:border-white/25'
               }`}
             >
-              {isEmployer ? 'Hire Talent' : 'Talent Network'}
-            </Link>
+              <div className="w-6 h-6 rounded-full overflow-hidden border border-white/20 shrink-0">
+                <img
+                  src={user?.profile_photo || '/ayush_profile.jpg'}
+                  alt="Profile"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <span className="hidden sm:inline text-xs font-semibold">
+                {user?.name?.split(' ')[0] || 'Ayush'}
+              </span>
+              <ChevronDown
+                size={12}
+                className={`transition-transform duration-200 ${
+                  activePanel === 'profile' ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
 
-            {/* Notifications Button */}
-            <div className="relative">
-              <button 
-                onClick={() => { setNotifOpen(!notifOpen); setMenuOpen(false); if (!notifOpen) handleReadNotifications(); }}
-                className="apple-liquid-pill !w-9 !h-9 !p-0 rounded-full relative flex items-center justify-center"
-                title="Notifications"
-                aria-label="Notifications"
-              >
-                <Bell size={15} className="text-gray-200" />
-                {notifications.filter(n => !n.read).length > 0 && (
-                  <span className="absolute top-2 right-2 w-2 h-2 bg-[#0284c7] rounded-full animate-pulse"></span>
-                )}
-              </button>
-              <AnimatePresence>
-                {notifOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 15, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 15, scale: 0.95 }}
-                    className="absolute right-0 top-full mt-3 w-[calc(100vw-2rem)] max-w-xs sm:w-72 liquid-glass rounded-3xl overflow-hidden z-50 flex flex-col max-h-[400px] text-white"
-                  >
-                    <div className="p-4 border-b border-white/10 bg-white/[0.03] shrink-0">
-                      <h3 className="text-xs font-bold text-white uppercase tracking-widest">Notifications</h3>
-                    </div>
-                    <div className="overflow-y-auto p-2">
-                      {notifications.length === 0 ? (
-                        <div className="text-center p-4 text-xs text-gray-400">
-                          Welcome to Vyoma! You are logged in as Ayush Kumar.
-                        </div>
-                      ) : (
-                        notifications.map(n => (
-                          <div key={n.id} className={`p-3 rounded-2xl mb-1 border border-white/5 ${!n.read ? 'bg-cyan-500/10 border-cyan-500/20' : 'bg-white/[0.03]'}`}>
-                            <p className="text-xs text-gray-200">{n.message}</p>
-                            <span className="text-[10px] text-gray-400 mt-1 block">
-                              {new Date(n.createdAt).toLocaleDateString()}
-                            </span>
-                          </div>
-                        ))
-                      )}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Profile Section */}
-            <div className="relative">
-              <button 
-                onClick={() => { setMenuOpen(!menuOpen); setNotifOpen(false); setMobileMenuOpen(false); }}
-                aria-label="User menu"
-                aria-expanded={menuOpen}
-                className="apple-liquid-pill !py-1 !pl-1.5 !pr-3 rounded-full flex items-center gap-2"
-              >
-                <div className="w-6 h-6 rounded-full overflow-hidden border border-slate-300 shadow-inner shrink-0">
-                  <img src={user?.profile_photo || '/ayush_profile.jpg'} alt="Profile" className="w-full h-full object-cover object-top" />
-                </div>
-                <span className="hidden sm:inline text-xs font-semibold text-gray-200">
-                  {user?.name?.split(' ')[0] || 'Ayush'}
-                </span>
-                <ChevronDown size={13} className={`text-slate-400 transition-transform duration-200 ${menuOpen ? 'rotate-180 text-cyan-400' : ''}`} />
-              </button>
-
-              <AnimatePresence>
-                {menuOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 12, scale: 0.96 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                    className="absolute right-0 top-full mt-3 w-[calc(100vw-2rem)] max-w-xs sm:w-80 liquid-glass rounded-3xl overflow-hidden z-50 max-h-[calc(100vh-100px)] overflow-y-auto text-white"
-                  >
-                    {/* User Profile Card Header */}
-                    <div className="p-4 border-b border-white/10 bg-white/[0.03]">
-                      <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-2xl overflow-hidden border border-white/20 shadow-lg shrink-0">
-                          <img src={user?.profile_photo || '/ayush_profile.jpg'} alt="Profile" className="w-full h-full object-cover object-top" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm font-bold text-white truncate">{user?.name || 'Ayush Kumar'}</p>
-                          <p className="text-xs text-gray-400 truncate">{user?.email || 'kumarayush1312@gmail.com'}</p>
-                          <p className="text-[10px] text-cyan-400 font-medium truncate mt-0.5">Vadodara, India</p>
-                        </div>
-                      </div>
-
-                      <div className="mt-3 pt-3 border-t border-white/5 flex items-center justify-between">
-                        <span className="text-[10px] uppercase tracking-wider text-gray-400 font-medium">Active Mode</span>
-                        <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
-                          isEmployer 
-                            ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' 
-                            : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
-                        }`}>
-                          {isEmployer ? '💼 Employer' : '💻 Developer'}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Menu Action Items */}
-                    <div className="p-2 space-y-1">
-                      {/* View Switcher Button in Menu */}
-                      <button
-                        onClick={() => {
-                          toggleViewMode();
-                          setMenuOpen(false);
-                        }}
-                        className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all group mb-1.5"
-                      >
-                        <span className="flex items-center gap-2.5">
-                          <ArrowLeftRight size={14} className="text-cyan-400 group-hover:rotate-180 transition-transform duration-300" />
-                          <span>Switch to {isEmployer ? 'Developer' : 'Employer'} View</span>
-                        </span>
-                        <span className="text-[10px] px-2 py-0.5 rounded-md bg-white/10 font-mono uppercase tracking-wider text-gray-300">
-                          Switch
-                        </span>
-                      </button>
-
-                      {/* 1. My Profile */}
-                      <Link 
-                        to="/profile" 
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-medium text-gray-200 hover:text-white hover:bg-white/5 transition-colors"
-                      >
-                        <User size={15} className="text-cyan-400" /> My Profile
-                      </Link>
-
-                      {/* 2. Settings */}
-                      <Link 
-                        to="/profile?settings=true" 
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-medium text-gray-200 hover:text-white hover:bg-white/5 transition-colors"
-                      >
-                        <Settings size={15} className="text-gray-400" /> Settings
-                      </Link>
-
-                      <div className="my-1.5 border-t border-white/10" />
-
-                      {/* 3. Menu Bar Options */}
-                      <Link 
-                        to="/projects" 
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
-                      >
-                        <Code2 size={15} className="text-blue-400" /> Live Rooms
-                      </Link>
-                      <Link 
-                        to="/hall-of-fame" 
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
-                      >
-                        <Award size={15} className="text-yellow-400" /> Hall of Fame
-                      </Link>
-                      <Link 
-                        to="/marketplace" 
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
-                      >
-                        <ShoppingBag size={15} className="text-emerald-400" /> Marketplace
-                      </Link>
-                      <Link 
-                        to="/create" 
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
-                      >
-                        <Code2 size={15} className="text-purple-400" /> Workspace
-                      </Link>
-                      <Link 
-                        to="/hire" 
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
-                      >
-                        {isEmployer ? (
-                          <>
-                            <Briefcase size={15} className="text-amber-400" /> Hire Talent
-                          </>
-                        ) : (
-                          <>
-                            <Users size={15} className="text-amber-400" /> Talent Network
-                          </>
-                        )}
-                      </Link>
-                      <Link 
-                        to="/chat" 
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
-                      >
-                        <MessageSquare size={15} className="text-emerald-400" /> Messages
-                      </Link>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button 
-              onClick={() => { setMobileMenuOpen(!mobileMenuOpen); setMenuOpen(false); setNotifOpen(false); }} 
-              aria-label="Toggle menu" 
-              aria-expanded={mobileMenuOpen} 
-              className="apple-liquid-pill lg:hidden !w-9 !h-9 !p-0 rounded-full flex items-center justify-center"
+            {/* Mobile Menu Toggle */}
+            <button
+              onClick={() => togglePanel('mobile')}
+              aria-label="Toggle mobile menu"
+              aria-expanded={activePanel === 'mobile'}
+              className={`lg:hidden w-8 h-8 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
+                activePanel === 'mobile'
+                  ? 'bg-white text-black border-white'
+                  : 'bg-[#111111] text-zinc-200 border-white/10 hover:border-white/25'
+              }`}
             >
-              {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+              {activePanel === 'mobile' ? <X size={15} /> : <Menu size={15} />}
             </button>
           </div>
-        </nav>
-      </header>
+        </motion.div>
 
-      {/* Mobile Menu Dropdown */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <div className="lg:hidden fixed inset-0 z-40 flex flex-col justify-start pt-20 px-4">
-            {/* Backdrop to close */}
+        {/* Morphed Expanded Body */}
+        <AnimatePresence mode="wait">
+          {activePanel === 'notifications' && (
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileMenuOpen(false)}
-              className="absolute inset-0 bg-black/80"
-            />
-            <motion.div
-              initial={{ y: -20, opacity: 0, scale: 0.95 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: -20, opacity: 0, scale: 0.95 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-              className="relative z-10 w-full max-w-sm mx-auto liquid-glass rounded-3xl overflow-hidden max-h-[calc(100vh-100px)] overflow-y-auto p-4 flex flex-col gap-2 apple-nav-font text-white"
+              key="panel-notifications"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+              className="p-4 max-h-[65vh] overflow-y-auto"
             >
-              {/* Mobile View Toggle */}
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
+                  Notifications
+                </h3>
+                <button
+                  onClick={() => setActivePanel(null)}
+                  className="text-xs text-zinc-400 hover:text-white cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+              <div className="space-y-2">
+                {notifications.length === 0 ? (
+                  <div className="text-center py-6 text-xs text-zinc-400 border border-white/5 rounded-2xl bg-[#111111]">
+                    Welcome to Vyoma! You are logged in as Ayush Kumar.
+                  </div>
+                ) : (
+                  notifications.map((n) => (
+                    <div
+                      key={n.id}
+                      className={`p-3 rounded-2xl border ${
+                        !n.read
+                          ? 'bg-sky-500/10 border-sky-500/20'
+                          : 'bg-[#111111] border-white/5'
+                      }`}
+                    >
+                      <p className="text-xs text-zinc-200">{n.message}</p>
+                      <span className="text-[10px] text-zinc-500 mt-1 block">
+                        {new Date(n.createdAt).toLocaleDateString()}
+                      </span>
+                    </div>
+                  ))
+                )}
+              </div>
+            </motion.div>
+          )}
+
+          {activePanel === 'profile' && (
+            <motion.div
+              key="panel-profile"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+              className="p-4 max-h-[75vh] overflow-y-auto space-y-3"
+            >
+              {/* Profile Header */}
+              <div className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#111111] border border-white/10">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-11 h-11 rounded-xl overflow-hidden border border-white/15 shrink-0">
+                    <img
+                      src={user?.profile_photo || '/ayush_profile.jpg'}
+                      alt="Profile"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-white truncate">
+                      {user?.name || 'Ayush Kumar'}
+                    </p>
+                    <p className="text-xs text-zinc-400 truncate">
+                      {user?.email || 'kumarayush1312@gmail.com'}
+                    </p>
+                  </div>
+                </div>
+                <span
+                  className={`text-[11px] font-medium px-2.5 py-1 rounded-full border shrink-0 ${
+                    isEmployer
+                      ? 'bg-amber-500/10 text-amber-300 border-amber-500/25'
+                      : 'bg-sky-500/10 text-sky-300 border-sky-500/25'
+                  }`}
+                >
+                  {isEmployer ? 'Employer' : 'Developer'}
+                </span>
+              </div>
+
+              {/* View Switcher */}
               <button
                 onClick={() => {
                   toggleViewMode();
-                  setMobileMenuOpen(false);
+                  setActivePanel(null);
                 }}
-                className="apple-liquid-pill w-full py-2.5 text-xs font-semibold text-white text-center flex items-center justify-center gap-2"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-medium text-white bg-[#111111] hover:bg-[#171717] border border-white/10 transition-colors cursor-pointer"
               >
-                <ArrowLeftRight size={14} className="text-[#0284c7]" />
+                <span className="flex items-center gap-2.5">
+                  <ArrowLeftRight size={14} className="text-zinc-400" />
+                  Switch to {isEmployer ? 'Developer' : 'Employer'} View
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-white/10 font-mono text-zinc-300">
+                  Switch
+                </span>
+              </button>
+
+              {/* Quick Navigation Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                <Link
+                  to="/profile"
+                  onClick={() => setActivePanel(null)}
+                  className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-zinc-200 hover:text-white hover:bg-[#151515] border border-white/5 transition-colors"
+                >
+                  <User size={14} className="text-sky-400" /> My Profile
+                </Link>
+                <Link
+                  to="/profile?settings=true"
+                  onClick={() => setActivePanel(null)}
+                  className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-zinc-200 hover:text-white hover:bg-[#151515] border border-white/5 transition-colors"
+                >
+                  <Settings size={14} className="text-zinc-400" /> Settings
+                </Link>
+                {navItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setActivePanel(null)}
+                      className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-zinc-300 hover:text-white hover:bg-[#151515] border border-white/5 transition-colors"
+                    >
+                      <Icon size={14} className={item.iconColor} /> {item.label}
+                    </Link>
+                  );
+                })}
+                <Link
+                  to="/hire"
+                  onClick={() => setActivePanel(null)}
+                  className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-zinc-300 hover:text-white hover:bg-[#151515] border border-white/5 transition-colors"
+                >
+                  {isEmployer ? (
+                    <Briefcase size={14} className="text-amber-400" />
+                  ) : (
+                    <Users size={14} className="text-amber-400" />
+                  )}
+                  {isEmployer ? 'Hire Talent' : 'Talent Network'}
+                </Link>
+              </div>
+            </motion.div>
+          )}
+
+          {activePanel === 'mobile' && (
+            <motion.div
+              key="panel-mobile"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+              className="p-4 max-h-[75vh] overflow-y-auto space-y-2 lg:hidden"
+            >
+              <button
+                onClick={() => {
+                  toggleViewMode();
+                  setActivePanel(null);
+                }}
+                className="w-full py-2.5 px-3 rounded-xl text-xs font-medium text-white bg-[#111111] border border-white/10 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <ArrowLeftRight size={14} className="text-zinc-400" />
                 Switch to {isEmployer ? 'Developer' : 'Employer'} View
               </button>
 
-              <Link 
-                to="/" 
-                onClick={() => setMobileMenuOpen(false)}
-                className={`apple-liquid-pill w-full py-2.5 text-center flex items-center justify-center ${
-                  location.pathname === '/' ? 'active' : ''
-                }`}
-              >
-                Home
-              </Link>
-              <Link 
-                to="/projects" 
-                onClick={() => setMobileMenuOpen(false)}
-                className={`apple-liquid-pill w-full py-2.5 text-center flex items-center justify-center gap-2 ${
-                  location.pathname === '/projects' ? 'active' : ''
-                }`}
-              >
-                <Code2 size={14} className="text-[#0284c7]" /> Live Rooms
-              </Link>
-              <Link 
-                to="/hall-of-fame" 
-                onClick={() => setMobileMenuOpen(false)}
-                className={`apple-liquid-pill w-full py-2.5 text-center flex items-center justify-center gap-2 ${
-                  location.pathname === '/hall-of-fame' ? 'active' : ''
-                }`}
-              >
-                <Award size={14} className="text-amber-500" /> Hall of Fame
-              </Link>
-              <Link 
-                to="/marketplace" 
-                onClick={() => setMobileMenuOpen(false)}
-                className={`apple-liquid-pill w-full py-2.5 text-center flex items-center justify-center gap-2 ${
-                  location.pathname === '/marketplace' ? 'active' : ''
-                }`}
-              >
-                <ShoppingBag size={14} className="text-emerald-400" /> Marketplace
-              </Link>
-              <Link 
-                to="/create" 
-                onClick={() => setMobileMenuOpen(false)}
-                className={`apple-liquid-pill w-full py-2.5 text-center flex items-center justify-center gap-2 ${
-                  location.pathname === '/create' ? 'active' : ''
-                }`}
-              >
-                <Code2 size={14} className="text-purple-600" /> Workspace
-              </Link>
-              <Link 
-                to="/hire" 
-                onClick={() => setMobileMenuOpen(false)}
-                className={`apple-liquid-pill w-full py-2.5 text-center flex items-center justify-center gap-2 ${
-                  location.pathname === '/hire' ? 'active' : ''
-                }`}
-              >
-                {isEmployer ? <Briefcase size={14} className="text-amber-600" /> : <Users size={14} className="text-amber-600" />}
-                {isEmployer ? 'Hire Talent' : 'Talent Network'}
-              </Link>
-              <Link 
-                to="/chat" 
-                onClick={() => setMobileMenuOpen(false)}
-                className={`apple-liquid-pill w-full py-2.5 text-center flex items-center justify-center gap-2 ${
-                  location.pathname === '/chat' ? 'active' : ''
-                }`}
-              >
-                <MessageSquare size={14} className="text-emerald-600" /> Messages
-              </Link>
-              <Link 
-                to="/profile" 
-                onClick={() => setMobileMenuOpen(false)}
-                className={`apple-liquid-pill w-full py-2.5 text-center flex items-center justify-center gap-2 ${
-                  location.pathname === '/profile' ? 'active' : ''
-                }`}
-              >
-                <User size={14} className="text-[#0284c7]" /> My Profile
-              </Link>
+              <div className="grid grid-cols-2 gap-1.5">
+                {navItems.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = location.pathname === item.to;
+                  return (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setActivePanel(null)}
+                      className={`py-2.5 px-3 rounded-xl text-xs font-medium flex items-center gap-2 border transition-colors ${
+                        isActive
+                          ? 'bg-white text-black border-white font-semibold'
+                          : 'bg-[#111111] text-zinc-200 border-white/10 hover:border-white/25'
+                      }`}
+                    >
+                      <Icon size={14} className={isActive ? 'text-black' : item.iconColor} />
+                      {item.label}
+                    </Link>
+                  );
+                })}
+                <Link
+                  to="/hire"
+                  onClick={() => setActivePanel(null)}
+                  className={`py-2.5 px-3 rounded-xl text-xs font-medium flex items-center gap-2 border transition-colors ${
+                    location.pathname === '/hire'
+                      ? 'bg-white text-black border-white font-semibold'
+                      : 'bg-[#111111] text-zinc-200 border-white/10 hover:border-white/25'
+                  }`}
+                >
+                  <Users size={14} className={location.pathname === '/hire' ? 'text-black' : 'text-amber-400'} />
+                  {isEmployer ? 'Hire Talent' : 'Talent Network'}
+                </Link>
+                <Link
+                  to="/profile"
+                  onClick={() => setActivePanel(null)}
+                  className={`py-2.5 px-3 rounded-xl text-xs font-medium flex items-center gap-2 border transition-colors ${
+                    location.pathname === '/profile'
+                      ? 'bg-white text-black border-white font-semibold'
+                      : 'bg-[#111111] text-zinc-200 border-white/10 hover:border-white/25'
+                  }`}
+                >
+                  <User size={14} className={location.pathname === '/profile' ? 'text-black' : 'text-sky-400'} />
+                  My Profile
+                </Link>
+              </div>
             </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-    </>
+          )}
+        </AnimatePresence>
+      </motion.nav>
+    </header>
   );
 };
 
