@@ -155,7 +155,7 @@ const Navbar = () => {
                     initial={{ opacity: 0, y: 15, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 15, scale: 0.95 }}
-                    className="absolute right-0 top-full mt-3 w-[calc(100vw-2rem)] max-w-xs sm:w-72 bg-[#0c101b] border border-white/15 border-t-white/30 rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.9)] overflow-hidden z-50 flex flex-col max-h-[400px] text-white"
+                    className="absolute right-0 top-full mt-3 w-[calc(100vw-2rem)] max-w-xs sm:w-72 liquid-glass rounded-3xl overflow-hidden z-50 flex flex-col max-h-[400px] text-white"
                   >
                     <div className="p-4 border-b border-white/10 bg-white/[0.03] shrink-0">
                       <h3 className="text-xs font-bold text-white uppercase tracking-widest">Notifications</h3>
@@ -211,7 +211,7 @@ const Navbar = () => {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 12, scale: 0.96 }}
                     transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                    className="absolute right-0 top-full mt-3 w-[calc(100vw-2rem)] max-w-xs sm:w-80 bg-[#0c101b] border border-white/15 border-t-white/30 rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.9)] overflow-hidden z-50 max-h-[calc(100vh-100px)] overflow-y-auto text-white"
+                    className="absolute right-0 top-full mt-3 w-[calc(100vw-2rem)] max-w-xs sm:w-80 liquid-glass rounded-3xl overflow-hidden z-50 max-h-[calc(100vh-100px)] overflow-y-auto text-white"
                   >
                     {/* User Profile Card Header */}
                     <div className="p-4 border-b border-white/10 bg-white/[0.03]">
@@ -363,7 +363,7 @@ const Navbar = () => {
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: -20, opacity: 0, scale: 0.95 }}
               transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-              className="relative z-10 w-full max-w-sm mx-auto bg-[#0c101b] border border-white/15 border-t-white/30 rounded-3xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.9)] max-h-[calc(100vh-100px)] overflow-y-auto p-4 flex flex-col gap-2 apple-nav-font text-white"
+              className="relative z-10 w-full max-w-sm mx-auto liquid-glass rounded-3xl overflow-hidden max-h-[calc(100vh-100px)] overflow-y-auto p-4 flex flex-col gap-2 apple-nav-font text-white"
             >
               {/* Mobile View Toggle */}
               <button

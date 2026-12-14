@@ -42,7 +42,7 @@ const Home = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-cyan-400 text-xs font-bold uppercase tracking-widest mb-6 sm:mb-8">
+            <div className="liquid-glass inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-cyan-300 text-xs font-bold uppercase tracking-widest mb-6 sm:mb-8">
               <Zap size={14} /> Open Real-Time Ecosystem
             </div>
             <h1 className="text-4xl sm:text-6xl md:text-8xl font-bold leading-[1.05] sm:leading-[0.9] tracking-tighter uppercase mb-6 sm:mb-8 break-words font-mono">
