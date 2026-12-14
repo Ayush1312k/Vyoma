@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, GitCommit, Users, Star, ArrowUpRight, Activity, Search, UserPlus, X, Save, Mail, MapPin, MessageSquare, Globe, Briefcase, ChevronRight, ChevronLeft, Camera } from 'lucide-react';
+import { Award, GitCommit, Users, Star, ArrowUpRight, Activity, Search, X, Mail, MapPin, MessageSquare, Globe, Briefcase, ChevronRight, ChevronLeft } from 'lucide-react';
 import GithubIcon from '../components/GithubIcon';
 import toast from 'react-hot-toast';
 import { API_URL } from '../config';
@@ -66,38 +66,19 @@ const TiltCard = ({ children, onClick }) => {
   );
 };
 
-function isValidUrl(str) {
-  if (!str || str.trim() === '') return true;
-  try {
-    const url = new URL(str.startsWith('http') ? str : `https://${str}`);
-    return ['http:', 'https:'].includes(url.protocol);
-  } catch {
-    return false;
-  }
-}
-
 const Profile = () => {
   const { user, updateUser, toggleViewMode } = useAuth();
   const navigate = useNavigate();
 
-  const [selectedSkill, setSelectedSkill] = useState(null);
   const [isEditing, setIsEditing] = useState(() => {
     return new URLSearchParams(window.location.search).get('edit') === 'true' || 
            new URLSearchParams(window.location.search).get('settings') === 'true';
   });
-  const [detailsOpen, setDetailsOpen] = useState(false);
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [direction, setDirection] = useState(1);
-  const [profilePhoto, setProfilePhoto] = useState(user?.profile_photo || null);
+  const [profilePhoto] = useState(user?.profile_photo || null);
   const [allUsers, setAllUsers] = useState([]);
   const [userSearchQuery, setUserSearchQuery] = useState('');
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('edit') === 'true' || params.get('settings') === 'true') {
-      setIsEditing(true);
-    }
-  }, [window.location.search]);
 
   const [stats, setStats] = useState([
     { label: "Reputation Score", value: "950", icon: <Award size={20} className="text-white" />, trend: "+12%" },
@@ -225,14 +206,10 @@ const Profile = () => {
 
   const [editForm, setEditForm] = useState({ ...profileData });
 
-  useEffect(() => {
-    setEditForm(profileData);
-  }, [profileData]);
-
   const handleSaveProfile = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(`${API_URL}/api/users/profile`, {
+      await fetch(`${API_URL}/api/users/profile`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -240,7 +217,6 @@ const Profile = () => {
         },
         body: JSON.stringify(editForm)
       });
-      const data = await res.json();
       
       setProfileData(prev => ({ ...prev, ...editForm }));
       updateUser(editForm);
@@ -338,7 +314,7 @@ const Profile = () => {
                 exit="exit"
                 className="absolute inset-0 w-full h-full"
               >
-                <TiltCard onClick={() => setDetailsOpen(true)}>
+                <TiltCard>
                   
                   {/* Card 0: Identity */}
                   {currentCardIndex === 0 && (
@@ -346,17 +322,11 @@ const Profile = () => {
                       <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600"></div>
                       <div className="absolute -top-32 -right-32 w-64 h-64 bg-cyan-500/20 rounded-full blur-[80px]"></div>
                       
-                      {(profilePhoto || user?.profile_photo || '/ayush_profile.jpg') ? (
-                        <img 
-                          src={profilePhoto || user?.profile_photo || '/ayush_profile.jpg'} 
-                          alt={profileData.name} 
-                          className="w-32 h-32 rounded-full object-cover object-top border-2 border-white/30 shadow-2xl mb-6 relative z-10" 
-                        />
-                      ) : (
-                        <div className="w-32 h-32 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-4xl font-bold text-white shadow-2xl mb-6 relative z-10 border border-white/20">
-                          {profileData.initials}
-                        </div>
-                      )}
+                      <img 
+                        src={profilePhoto || user?.profile_photo || '/ayush_profile.jpg'} 
+                        alt={profileData.name} 
+                        className="w-32 h-32 rounded-full object-cover object-top border-2 border-white/30 shadow-2xl mb-6 relative z-10" 
+                      />
 
                       <h2 className="text-3xl font-bold tracking-tight mb-2 uppercase text-white relative z-10">
                         {profileData.name}

@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, MessageSquare, Code, Mic, Settings, Save, Send, ArrowLeft, Lock, Eye, EyeOff, ShieldCheck, Loader2, Trash2, X, Globe, Copy, Plus, FileText, Users, Award, Terminal as TerminalIcon } from 'lucide-react';
+import { Play, MessageSquare, Code, Mic, Settings, Save, Send, ArrowLeft, Eye, ShieldCheck, Loader2, Trash2, X, Globe, Plus, FileText, Users, Award, Terminal as TerminalIcon } from 'lucide-react';
 import GithubIcon from '../components/GithubIcon';
 import Editor from '@monaco-editor/react';
 import toast from 'react-hot-toast';
@@ -66,7 +66,7 @@ const Room = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
-  const [accessState, setAccessState] = useState('loading'); 
+  const [accessState, setAccessState] = useState('gate'); 
   const [files, setFiles] = useState({});
   const [openTabs, setOpenTabs] = useState([]);
   const [activeFile, setActiveFile] = useState('');
@@ -90,7 +90,7 @@ const Room = () => {
   const [isRunning, setIsRunning] = useState(false);
   const [runOutput, setRunOutput] = useState([]);
   const [deploying, setDeploying] = useState(false);
-  const [deployUrl, setDeployUrl] = useState('');
+  const [, setDeployUrl] = useState('');
 
   const [isCreator, setIsCreator] = useState(false);
   const [userRole, setUserRole] = useState('');
@@ -98,7 +98,7 @@ const Room = () => {
   const [roomCredits, setRoomCredits] = useState(() => {
     const saved = localStorage.getItem(`da_credits_${id}`);
     if (saved) {
-      try { return JSON.parse(saved); } catch {}
+      try { return JSON.parse(saved); } catch { /* ignore invalid saved credits */ }
     }
     if (id === 'proj-realtime-canvas') {
       return [
@@ -167,10 +167,7 @@ const Room = () => {
     });
   };
 
-  useEffect(() => {
-    // Simply go to gate immediately as passwords are removed
-    setAccessState('gate');
-  }, [id, user]);
+  // accessState initializes directly to 'gate'
 
   useEffect(() => {
     const checkCreator = async () => {
@@ -209,7 +206,7 @@ const Room = () => {
     socket.on('cursor_update', (data) => setCursors(prev => ({...prev, [data.socketId]: data})));
     socket.on('cursor_remove', ({ socketId }) => setCursors(prev => { const newC = {...prev}; delete newC[socketId]; return newC; }));
     
-    socket.on('voice-user-joined', async ({ socketId, name }) => {
+    socket.on('voice-user-joined', async ({ socketId }) => {
       setActiveVoiceUsers(prev => ({ ...prev, [socketId]: true }));
       const pc = createPeerConnection(socketId);
       if (localStreamRef.current) {
@@ -224,7 +221,7 @@ const Room = () => {
       removePeer(socketId);
     });
 
-    socket.on('voice-offer', async ({ from, offer, name }) => {
+    socket.on('voice-offer', async ({ from, offer }) => {
       setActiveVoiceUsers(prev => ({ ...prev, [from]: true }));
       const pc = createPeerConnection(from);
       if (localStreamRef.current) {
@@ -257,17 +254,16 @@ const Room = () => {
         if (keys.length > 0) { const first = keys.find(k => k.endsWith('.js') || k.endsWith('.py') || k.endsWith('.dart') || k.endsWith('.html')) || keys[0]; setOpenTabs([first]); setActiveFile(first); }
       }
     }).catch(() => {});
+    const peers = peersRef.current;
     return () => { 
       controller.abort();
       socket.off('files_sync'); socket.off('file_content_update'); socket.off('chat_history'); socket.off('receive_message'); socket.off('room_users_update'); socket.off('cursor_update'); socket.off('cursor_remove'); 
       socket.off('voice-user-joined'); socket.off('voice-user-left'); socket.off('voice-offer'); socket.off('voice-answer'); socket.off('voice-ice-candidate');
-      if (isVoiceActive) {
-        socket.emit('voice-user-left', { roomId: id });
-        if (localStreamRef.current) localStreamRef.current.getTracks().forEach(t => t.stop());
-        Object.keys(peersRef.current).forEach(socketId => removePeer(socketId));
-      }
+      if (localStreamRef.current) localStreamRef.current.getTracks().forEach(t => t.stop());
+      Object.keys(peers).forEach(socketId => removePeer(socketId));
       socket.disconnect();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, accessState]);
 
   const cursorColors = ['cursor-blue', 'cursor-green', 'cursor-amber', 'cursor-red', 'cursor-purple', 'cursor-pink'];
@@ -412,7 +408,7 @@ const Room = () => {
         });
       }
       toast.success('Workspace saved successfully!', { icon: '💾' });
-    } catch (err) {
+    } catch {
       toast.error('Failed to save files manually.');
     }
   };
@@ -436,7 +432,7 @@ const Room = () => {
         setActiveVoiceUsers(prev => ({ ...prev, [socket.id]: true }));
         socket.emit('voice-user-joined', { roomId: id, name: user?.name });
         toast.success('Voice chat connected!', { icon: '🎙️' });
-      } catch (err) {
+      } catch {
         toast.error('Microphone access denied or unavailable.');
       }
     }

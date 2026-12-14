@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, MapPin, Filter, Briefcase, Code2, Globe, Star, ArrowUpRight, X, Users, Eye, Mail, Building, ChevronLeft, ChevronRight, Check } from 'lucide-react';
+import { MapPin, Filter, Briefcase, Code2, Globe, X, Users, Eye, Mail, Building, ChevronLeft, ChevronRight } from 'lucide-react';
 import GithubIcon from '../components/GithubIcon';
-import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 import { API_URL } from '../config';
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const INITIAL_PROFILES = [
   {
     id: 'f4c547aa-2381-40e8-8d7c-3f997dd78730',
@@ -264,7 +264,7 @@ const ProfileCarouselModal = ({ profile, onClose }) => {
     exit: (d) => ({ zIndex: 0, x: d < 0 ? 100 : -100, opacity: 0, rotateY: d < 0 ? -10 : 10 })
   };
 
-  const handleActionClick = (e, type) => {
+  const handleActionClick = (e) => {
     e.stopPropagation();
     toast.success(`Connection request sent to ${profile.name}!`, { icon: '✉️' });
   };
@@ -446,14 +446,12 @@ const ProfileCarouselModal = ({ profile, onClose }) => {
 };
 
 const Hire = () => {
-  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('all'); // 'all', 'developer', 'employer'
   const [selectedDomain, setSelectedDomain] = useState('');
   const [selectedCountry, setSelectedCountry] = useState('');
   const [cityInput, setCityInput] = useState('');
   const [selectedProfile, setSelectedProfile] = useState(null);
   const [profiles, setProfiles] = useState(INITIAL_PROFILES);
-  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     fetch(`${API_URL}/api/users/discover`, {

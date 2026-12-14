@@ -1,9 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Trash2, Loader2 } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Trash2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { API_URL } from '../../config';
 
-export default function Terminal({ roomId, isRunning, runOutput }) {
+export default function Terminal({ isRunning, runOutput }) {
   const [history, setHistory] = useState([
     { type: 'system', text: '$ Vyoma Terminal v2.0' },
     { type: 'info', text: 'Type "help" for available commands.' },

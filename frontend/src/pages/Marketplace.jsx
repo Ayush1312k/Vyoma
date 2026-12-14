@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShoppingCart, Gavel, DollarSign, Plus, X, Globe, User, Users } from 'lucide-react';
+import { ShoppingCart, Gavel, DollarSign, Plus, X, Globe, User, Users, Trash2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { API_URL } from '../config';
 import toast from 'react-hot-toast';
@@ -158,7 +158,7 @@ const Countdown = ({ expiresAt }) => {
 };
 
 const Marketplace = () => {
-  const { user, isAuthenticated, updateUser } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all'); // 'all', 'sale', 'auction'
@@ -176,11 +176,7 @@ const Marketplace = () => {
   const [listingType, setListingType] = useState('sale'); // 'sale' or 'auction'
   const [price, setPrice] = useState('');
 
-  useEffect(() => {
-    fetchListings();
-  }, []);
-
-  const fetchListings = async () => {
+  const fetchListings = useCallback(async () => {
     try {
       const res = await fetch(`${API_URL}/api/marketplace`);
       const data = await res.json();
@@ -189,6 +185,35 @@ const Marketplace = () => {
       // silently handle fetch errors
     } finally {
       setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${API_URL}/api/marketplace`)
+      .then(res => res.json())
+      .then(data => {
+        if (!cancelled) setListings(data.listings || []);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, []);
+
+  const handleDeleteListing = async (id) => {
+    try {
+      const res = await fetch(`${API_URL}/api/marketplace/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${localStorage.getItem('da_token')}` }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      toast.success('Listing removed');
+      fetchListings();
+    } catch (err) {
+      toast.error(err.message);
     }
   };
 
@@ -293,7 +318,7 @@ const Marketplace = () => {
                 if(!isAuthenticated) { toast.error("Please log in first"); return; }
                 setShowCreateModal(true);
               }}
-              className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2.5 rounded-xl font-medium flex items-center gap-2 transition-colors shadow-[0_0_15px_rgba(37,99,235,0.4)]"
+              className="glass-btn px-6 py-2.5 text-sm font-semibold flex items-center gap-2 text-cyan-200"
             >
               <Plus size={18} /> Create Listing
             </button>
@@ -301,22 +326,22 @@ const Marketplace = () => {
         </div>
 
         {/* Filters */}
-        <div className="flex gap-4 mb-8 border-b border-white/10 pb-4">
+        <div className="flex flex-wrap gap-3 mb-8 border-b border-white/10 pb-4">
           <button 
             onClick={() => setFilter('all')}
-            className={`px-4 py-2 rounded-lg font-medium transition-colors ${filter === 'all' ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
+            className={`px-4 py-2 text-sm font-medium ${filter === 'all' ? 'glass-pill-active' : 'glass-pill'}`}
           >
             All Listings
           </button>
           <button 
             onClick={() => setFilter('sale')}
-            className={`px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2 ${filter === 'sale' ? 'bg-green-500/20 text-green-400' : 'text-gray-400 hover:text-green-400 hover:bg-green-500/10'}`}
+            className={`px-4 py-2 text-sm font-medium flex items-center gap-2 ${filter === 'sale' ? 'glass-pill-active' : 'glass-pill'}`}
           >
             <ShoppingCart size={16} /> Fixed Price
           </button>
           <button 
             onClick={() => setFilter('auction')}
-            className={`px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2 ${filter === 'auction' ? 'bg-purple-500/20 text-purple-400' : 'text-gray-400 hover:text-purple-400 hover:bg-purple-500/10'}`}
+            className={`px-4 py-2 text-sm font-medium flex items-center gap-2 ${filter === 'auction' ? 'glass-pill-active' : 'glass-pill'}`}
           >
             <Gavel size={16} /> Auctions
           </button>
@@ -409,7 +434,16 @@ const Marketplace = () => {
                           </button>
                         )
                       ) : listing.status === 'active' && listing.creatorEmail === user?.email ? (
-                        <div className="text-xs text-gray-500 italic">Your Listing</div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-gray-500 italic">Your Listing</span>
+                          <button
+                            onClick={() => handleDeleteListing(listing.id)}
+                            className="p-1.5 rounded-lg text-gray-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                            title="Delete listing"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
                       ) : (
                         <div className="text-xs text-red-400 font-bold uppercase">Sold</div>
                       )}
@@ -432,7 +466,7 @@ const Marketplace = () => {
         {showCreateModal && (
           <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-black/80" onClick={() => setShowCreateModal(false)} />
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="bg-[#111] border border-white/10 rounded-2xl w-full max-w-lg relative z-10 overflow-hidden shadow-2xl">
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="liquid-glass rounded-3xl w-full max-w-lg relative z-10 overflow-hidden shadow-2xl">
               <div className="p-6 border-b border-white/10 flex justify-between items-center bg-black/40">
                 <h3 className="text-xl font-bold">List Project for Sale/Auction</h3>
                 <button onClick={() => setShowCreateModal(false)} className="text-gray-400 hover:text-white"><X size={20} /></button>
@@ -496,7 +530,7 @@ const Marketplace = () => {
         {bidModalListing && (
           <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-black/80" onClick={() => { setBidModalListing(null); setBidAmount(''); }} />
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="glass-panel border border-white/10 rounded-2xl w-full max-w-sm relative z-10 overflow-hidden shadow-2xl bg-[#111]">
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="liquid-glass rounded-3xl w-full max-w-sm relative z-10 overflow-hidden shadow-2xl">
               <div className="p-6 border-b border-white/10 bg-black/40">
                 <h3 className="text-lg font-bold text-white">Place a Bid</h3>
                 <p className="text-sm text-gray-400 mt-1">Bidding on: {bidModalListing.title}</p>

@@ -1,8 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Send, Plus, X, Users, MessageSquare, ArrowLeft, Phone, Video, MoreVertical, Smile, Check, CheckCheck } from 'lucide-react';
+import { Search, Send, Plus, X, MessageSquare, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import toast from 'react-hot-toast';
 import { API_URL } from '../config';
 
 const INITIAL_DEMO_CONTACTS = [
@@ -100,11 +99,7 @@ const Chat = () => {
   const [msgInput, setMsgInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [showNewChat, setShowNewChat] = useState(false);
-  const [showNewGroup, setShowNewGroup] = useState(false);
-  const [newContactName, setNewContactName] = useState('');
-  const [newContactEmail, setNewContactEmail] = useState('');
-  const [groupName, setGroupName] = useState('');
-  const [globalUsers, setGlobalUsers] = useState([]);
+  const [, setGlobalUsers] = useState([]);
   const chatEndRef = useRef(null);
 
   useEffect(() => {
@@ -184,7 +179,7 @@ const Chat = () => {
       return;
     }
     const newC = {
-      id: u.id || 'contact_' + Date.now(),
+      id: u.id || `contact_${u.email || contacts.length + 1}`,
       name: u.name,
       role: u.role || 'Member',
       email: u.email,

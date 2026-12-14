@@ -1,9 +1,9 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
-import { API_URL } from '../config';
 
 const AuthContext = createContext(null);
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const DEFAULT_USER = {
   id: 'f4c547aa-2381-40e8-8d7c-3f997dd78730',
   name: 'Ayush Kumar',
@@ -65,18 +65,18 @@ export const AuthProvider = ({ children }) => {
           accountType: savedMode,
           socials: { ...DEFAULT_USER.socials, ...(parsed.socials || {}) }
         };
-      } catch (e) {
+      } catch {
         // use default
       }
     }
     return { ...DEFAULT_USER, accountType: savedMode };
   });
 
-  const [token, setToken] = useState(() => {
+  const [token] = useState(() => {
     return localStorage.getItem('da_token') || 'demo_token_vyoma_ayush';
   });
-  const [loading, setLoading] = useState(false);
-  const [showOnboarding, setShowOnboarding] = useState(false);
+  const [loading] = useState(false);
+  const [, setShowOnboarding] = useState(false);
 
   useEffect(() => {
     localStorage.setItem('da_user', JSON.stringify(user));
@@ -136,6 +136,7 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) throw new Error('useAuth must be used within an AuthProvider');

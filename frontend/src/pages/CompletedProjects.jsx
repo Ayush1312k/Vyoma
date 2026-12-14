@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Globe, Users, Calendar, ArrowUpRight, Award, CheckCircle, ExternalLink, Code2, X, Star, Layers } from 'lucide-react';
+import { Globe, Users, Calendar, ArrowUpRight, Award, CheckCircle, ExternalLink, Code2, X, Layers } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { API_URL } from '../config';
 import GithubIcon from '../components/GithubIcon';
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const INITIAL_COMPLETED_PROJECTS = [
   {
     id: "hof-1",
@@ -123,22 +124,20 @@ const CompletedProjects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
-    fetchCompletedProjects();
+    let cancelled = false;
+    fetch(`${API_URL}/api/completed-projects`)
+      .then(res => res.json())
+      .then(data => {
+        if (!cancelled && data.projects && data.projects.length > 0) {
+          setProjects(data.projects);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => { cancelled = true; };
   }, []);
-
-  const fetchCompletedProjects = async () => {
-    try {
-      const res = await fetch(`${API_URL}/api/completed-projects`);
-      const data = await res.json();
-      if (data.projects && data.projects.length > 0) {
-        setProjects(data.projects);
-      }
-    } catch {
-      // keep fallback
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const getInitials = (name) => {
     if (!name) return '?';

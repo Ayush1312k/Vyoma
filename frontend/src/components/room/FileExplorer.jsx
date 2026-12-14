@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { ChevronRight, ChevronDown, FileText, Folder, FolderOpen, Plus, Trash2, FilePlus, FolderPlus } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronRight, ChevronDown, FileText, Folder, FolderOpen, Trash2, FilePlus, FolderPlus } from 'lucide-react';
 const EXT_LANG = { js:'javascript',jsx:'javascript',ts:'typescript',tsx:'typescript',py:'python',html:'html',css:'css',json:'json',dart:'dart',md:'markdown',yml:'yaml',yaml:'yaml',go:'go',rs:'rust',swift:'swift',kt:'kotlin',java:'java',cpp:'cpp',c:'c',rb:'ruby',php:'php',sql:'sql',sh:'shell',txt:'plaintext',xml:'xml' };
+// eslint-disable-next-line react-refresh/only-export-components
 export const getLang = (f) => EXT_LANG[f.split('.').pop()?.toLowerCase()] || 'plaintext';
 const FILE_ICONS = { javascript:'text-yellow-400',python:'text-blue-400',html:'text-orange-400',css:'text-blue-300',json:'text-green-400',dart:'text-cyan-400',markdown:'text-gray-400',yaml:'text-pink-400',typescript:'text-blue-500',go:'text-cyan-300',rust:'text-orange-300' };
 function buildTree(files) {

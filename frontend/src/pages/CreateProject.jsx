@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Box, Code2, Users2, Clock, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -15,7 +15,7 @@ const CreateProject = () => {
   const [duration, setDuration] = useState('A few hours (Hackathon)');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const { user, token } = useAuth();
+  const { token } = useAuth();
 
   const getMaxUsers = () => {
     if (teamSize === '2 Developers') return 2;

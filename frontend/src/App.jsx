@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
@@ -12,6 +12,7 @@ import CreateProject from './pages/CreateProject';
 import Chat from './pages/Chat';
 import Hire from './pages/Hire';
 import CompletedProjects from './pages/CompletedProjects';
+import Marketplace from './pages/Marketplace';
 import ErrorBoundary from './components/ErrorBoundary';
 import StartupLoader from './components/StartupLoader';
 
@@ -66,11 +67,11 @@ function AppContent() {
             <Route path="/chat" element={<Chat />} />
             <Route path="/hire" element={<Hire />} />
             <Route path="/hall-of-fame" element={<CompletedProjects />} />
+            <Route path="/marketplace" element={<Marketplace />} />
             
             {/* Redirects for removed routes */}
             <Route path="/auth" element={<Navigate to="/" replace />} />
             <Route path="/auth/callback" element={<Navigate to="/" replace />} />
-            <Route path="/marketplace" element={<Navigate to="/projects" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

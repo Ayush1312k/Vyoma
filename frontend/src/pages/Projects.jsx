@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Plus, Users, Clock, ArrowRight, RefreshCw, Eye, Sparkles } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { Plus, Users, Clock, ArrowRight, RefreshCw, Sparkles } from 'lucide-react';
 import { API_URL } from '../config';
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const INITIAL_ROOMS = [
   {
     id: "proj-realtime-canvas",
@@ -48,8 +48,8 @@ const Projects = () => {
   const [projects, setProjects] = useState(INITIAL_ROOMS);
   const [loading, setLoading] = useState(true);
 
-  const fetchProjects = async () => {
-    setLoading(true);
+  const fetchProjects = useCallback(async (showSpinner = false) => {
+    if (showSpinner) setLoading(true);
     try {
       const res = await fetch(`${API_URL}/api/projects`);
       const data = await res.json();
@@ -61,10 +61,22 @@ const Projects = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchProjects();
+    let cancelled = false;
+    fetch(`${API_URL}/api/projects`)
+      .then(res => res.json())
+      .then(data => {
+        if (!cancelled && data.projects && data.projects.length > 0) {
+          setProjects(data.projects);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => { cancelled = true; };
   }, []);
 
   return (

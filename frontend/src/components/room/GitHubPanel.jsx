@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
 import { ExternalLink, Loader2, ArrowUpCircle, ArrowDownCircle, Link2, Unlink, Check } from 'lucide-react';
 import GithubIcon from '../GithubIcon';
 import toast from 'react-hot-toast';

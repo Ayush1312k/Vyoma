@@ -1,31 +1,36 @@
-import React, { useEffect, useRef, useCallback, useMemo } from 'react';
+import { useEffect, useRef, useCallback, useState } from 'react';
 const GLITTER_COUNT = 50;
 const FLOAT_GLITTER_COUNT = 12;
+
+function createGlitters() {
+  return Array.from({ length: GLITTER_COUNT }, (_, i) => ({
+    id: i,
+    left: Math.random() * 100,
+    top: Math.random() * 100,
+    size: Math.random() * 2.5 + 0.5,
+    delay: Math.random() * 8,
+    duration: Math.random() * 3 + 2,
+  }));
+}
+
+function createFloaters() {
+  return Array.from({ length: FLOAT_GLITTER_COUNT }, (_, i) => ({
+    id: i,
+    left: Math.random() * 100,
+    size: Math.random() * 3 + 1.5,
+    delay: Math.random() * 10,
+    duration: Math.random() * 6 + 6,
+  }));
+}
+
 const InteractiveBackground = () => {
   const blob1Ref = useRef(null);
   const blob2Ref = useRef(null);
   const targetPos = useRef({ x: 0, y: 0 });
   const currentPos = useRef({ x: 0, y: 0 });
   const rafRef = useRef(null);
-  const glitters = useMemo(() =>
-    Array.from({ length: GLITTER_COUNT }, (_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      top: Math.random() * 100,
-      size: Math.random() * 2.5 + 0.5,
-      delay: Math.random() * 8,
-      duration: Math.random() * 3 + 2,
-    })), []
-  );
-  const floaters = useMemo(() =>
-    Array.from({ length: FLOAT_GLITTER_COUNT }, (_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      size: Math.random() * 3 + 1.5,
-      delay: Math.random() * 10,
-      duration: Math.random() * 6 + 6,
-    })), []
-  );
+  const [glitters] = useState(createGlitters);
+  const [floaters] = useState(createFloaters);
   const handleMouseMove = useCallback((e) => {
     targetPos.current = {
       x: (e.clientX / window.innerWidth - 0.5) * 2,
