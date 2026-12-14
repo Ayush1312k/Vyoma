@@ -1,4 +1,5 @@
-﻿import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Code2, Terminal, Mic, Briefcase, Users, Award, Zap, Globe, Lock, ArrowRight, Eye } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';

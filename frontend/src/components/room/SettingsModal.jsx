@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { X, Save, Monitor, Type, AlignLeft, Keyboard, Palette } from 'lucide-react';
 export default function SettingsModal({ settings, onSave, onClose }) {

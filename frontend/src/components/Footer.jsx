@@ -1,7 +1,7 @@
-﻿import { useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Shield, X } from 'lucide-react';
+import { Shield, X, ExternalLink, Code2, Heart } from 'lucide-react';
 import GithubIcon from './GithubIcon';
 
 export const PrivacyPolicyModal = ({ isOpen, onClose }) => {
@@ -141,9 +141,6 @@ const Footer = () => {
             </Link>
             <Link to="/hall-of-fame" className="hover:text-cyan-400 transition-colors">
               Hall of Fame
-            </Link>
-            <Link to="/marketplace" className="hover:text-cyan-400 transition-colors">
-              Marketplace
             </Link>
             <Link to="/hire" className="hover:text-cyan-400 transition-colors">
               Talent
