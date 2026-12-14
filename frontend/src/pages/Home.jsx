@@ -1,215 +1,306 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Code2, Terminal, Mic, Briefcase, Users, Award, Zap, Globe, Lock, ArrowRight, Eye } from 'lucide-react';
+import { Code2, Terminal, Mic, Briefcase, Users, Award, Globe, Lock, ArrowRight, Eye, ShoppingBag, Cpu } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-const FeatureCard = ({ icon: Icon, title, description, delay }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-50px" }}
-    transition={{ duration: 0.5, delay }}
-    className="group glass-panel p-8 rounded-3xl flex flex-col justify-between transition-all relative overflow-hidden"
+const GridCrosshair = ({ position }) => (
+  <span
+    aria-hidden="true"
+    className={`hidden md:flex items-center justify-center w-5 h-5 text-zinc-500 font-mono text-xs select-none pointer-events-none absolute ${position} z-20`}
   >
-    <div className="p-4 bg-white/5 rounded-2xl w-max mb-6 group-hover:scale-105 transition-transform">
-      <Icon size={32} className="text-cyan-400" />
+    +
+  </span>
+);
+
+const BentoFeature = ({ icon: Icon, title, description, badge }) => (
+  <div className="group p-7 sm:p-8 border-b border-white/10 md:border-r md:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0 bg-black hover:bg-[#0a0a0a] transition-colors flex flex-col justify-between">
+    <div>
+      <div className="flex items-center justify-between mb-5">
+        <div className="w-9 h-9 rounded-lg border border-white/10 bg-[#0a0a0a] flex items-center justify-center text-zinc-300 group-hover:text-white group-hover:border-white/25 transition-colors">
+          <Icon size={18} />
+        </div>
+        {badge && (
+          <span className="text-[11px] font-mono text-zinc-400 border border-white/10 px-2 py-0.5 rounded-full">
+            {badge}
+          </span>
+        )}
+      </div>
+      <h3 className="text-base font-semibold tracking-tight text-white mb-2">{title}</h3>
+      <p className="text-sm text-zinc-400 leading-relaxed">{description}</p>
     </div>
-    <h3 className="text-2xl font-bold mb-4 uppercase tracking-tight text-white">{title}</h3>
-    <p className="text-gray-400 text-sm leading-relaxed">{description}</p>
-  </motion.div>
+  </div>
 );
 
 const Home = () => {
-  const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 1], [0, 300]);
   const { user, toggleViewMode } = useAuth();
   const isEmployer = user?.accountType === 'employer';
 
   return (
-    <div className="flex flex-col min-h-screen bg-transparent text-white font-sans selection:bg-cyan-500 selection:text-black">
-      
-      {/* Hero Section */}
-      <section className="relative w-full min-h-[calc(100vh-80px)] flex flex-col justify-center px-4 sm:px-8 md:px-24 py-12 sm:py-20 md:py-32 z-10">
-        <motion.div style={{ y }} className="absolute inset-0 z-0 pointer-events-none opacity-30">
-          <div className="absolute top-1/4 left-1/4 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-cyan-600 rounded-full blur-[100px] sm:blur-[150px] mix-blend-screen"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-purple-600 rounded-full blur-[100px] sm:blur-[150px] mix-blend-screen"></div>
-        </motion.div>
+    <div className="min-h-screen bg-transparent text-[#ededed] selection:bg-white selection:text-black px-0 sm:px-6">
+      <div className="max-w-[1080px] mx-auto border-x border-white/10 bg-black/40 relative">
+        <GridCrosshair position="-top-2.5 -left-2.5" />
+        <GridCrosshair position="-top-2.5 -right-2.5" />
 
-        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+        {/* Hero Section */}
+        <section className="relative overflow-hidden border-b border-white/10 px-5 sm:px-12 pt-16 pb-16 sm:pt-24 sm:pb-20">
+          {/* Subtle Vercel Grid + Conic Prism Glow */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 vercel-grid-bg opacity-60 pointer-events-none"
+            style={{ maskImage: 'radial-gradient(ellipse 75% 65% at 50% 30%, black 35%, transparent 100%)' }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 -translate-x-1/2 top-10 w-[520px] h-[280px] vercel-prism-glow opacity-35 pointer-events-none rounded-full"
+          />
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="relative z-10 text-center max-w-3xl mx-auto"
           >
-            <div className="liquid-glass inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-cyan-300 text-xs font-bold uppercase tracking-widest mb-6 sm:mb-8">
-              <Zap size={14} /> Open Real-Time Ecosystem
-            </div>
-            <h1 className="text-4xl sm:text-6xl md:text-8xl font-bold leading-[1.05] sm:leading-[0.9] tracking-tighter uppercase mb-6 sm:mb-8 break-words font-mono">
-              Code.<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">Collaborate.</span><br />
-              Conquer.
+            <Link
+              to="/marketplace"
+              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/15 bg-[#0a0a0a]/90 text-xs text-zinc-300 hover:border-white/30 hover:text-white transition-colors mb-7"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>Project Marketplace &amp; Live Auctions are now open</span>
+              <ArrowRight size={12} className="text-zinc-400" />
+            </Link>
+
+            <h1 className="text-4xl sm:text-6xl md:text-[4.25rem] font-semibold tracking-[-0.04em] leading-[1.05] text-white mb-6">
+              Build and ship together on the real-time developer cloud.
             </h1>
-            <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-xl font-light leading-relaxed mb-8 sm:mb-10">
-              Vyoma is the unified real-time collaboration platform for developers and employers. Jump directly into live multi-user workspaces or switch to Employer view to recruit talent.
+
+            <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed mb-9">
+              Vyoma gives engineering teams multiplayer Monaco workspaces, sandboxed code execution, WebRTC voice channels, and an integrated talent &amp; project marketplace.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
-              <Link to="/projects" className="glass-btn px-6 sm:px-8 py-3.5 sm:py-4 text-white text-xs sm:text-sm uppercase tracking-widest font-bold hover:bg-white hover:text-black transition-colors flex items-center justify-center gap-2 text-center">
-                Explore Live Rooms <ArrowRight size={16} />
-              </Link>
-              <button 
-                onClick={toggleViewMode}
-                className="px-5 sm:px-6 py-3.5 sm:py-4 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs uppercase tracking-widest font-semibold hover:bg-amber-500/20 transition-colors flex items-center justify-center gap-2 text-center"
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-14">
+              <Link
+                to="/projects"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-medium hover:bg-zinc-200 transition-colors"
               >
-                <Eye size={16} /> {isEmployer ? 'Switch to Developer View' : 'See What an Employer Sees'}
+                <svg aria-hidden="true" width="13" height="12" viewBox="0 0 76 65" fill="none">
+                  <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="currentColor" />
+                </svg>
+                Explore Live Rooms
+              </Link>
+              <Link
+                to="/create"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-white/15 bg-[#0a0a0a] text-white text-sm font-medium hover:border-white/30 hover:bg-[#111111] transition-colors"
+              >
+                Launch Workspace
+              </Link>
+              <button
+                onClick={toggleViewMode}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-white/10 text-zinc-400 text-sm font-medium hover:text-white hover:border-white/25 transition-colors cursor-pointer"
+              >
+                <Eye size={15} />
+                {isEmployer ? 'Developer View' : 'Employer View'}
               </button>
             </div>
           </motion.div>
 
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="hidden lg:block relative"
-          >
-            <div className="glass-panel p-2 rounded-[2rem] rotate-[-2deg] hover:rotate-0 transition-transform duration-500">
-              <div className="bg-[#050505] rounded-[1.75rem] overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-[#0a0a0a]">
-                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                  <div className="ml-4 text-xs text-gray-500 font-mono flex-1 text-center pr-10">workspace.js - Vyoma</div>
-                </div>
-                <div className="p-6 font-mono text-sm text-gray-300">
-                  <p><span className="text-purple-400">const</span> <span className="text-blue-400">vyoma</span> = <span className="text-cyan-400">new</span> Platform();</p>
-                  <p className="mt-2"><span className="text-blue-400">vyoma</span>.<span className="text-yellow-200">init</span>({'{'}</p>
-                  <p className="ml-4 text-green-300">collaborator: "Ayush Kumar",</p>
-                  <p className="ml-4 text-green-300">liveRooms: true,</p>
-                  <p className="ml-4 text-green-300">voiceChat: true,</p>
-                  <p className="ml-4 text-green-300">employerView: true</p>
-                  <p>{'}'});</p>
-                  <p className="mt-4 text-gray-500">// Terminal Output</p>
-                  <p className="text-green-400">$ All features unlocked. Ready to collaborate.</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Features Overview */}
-      <section className="w-full px-4 sm:px-8 md:px-24 py-16 sm:py-24 md:py-32 relative z-10 bg-transparent">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12 sm:mb-20">
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold uppercase tracking-tighter mb-4 sm:mb-6 font-mono">Everything You Need</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto text-base sm:text-lg">We've eliminated sign-in friction. Explore workspaces, test live terminals, inspect code, and discover talent from the start.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            <FeatureCard 
-              icon={Code2} 
-              title="Real-Time Workspaces" 
-              description="Collaborate on code instantly. Live multi-cursor editing, file management, and instant synchronisation with up to 4 active developers per workspace."
-              delay={0}
-            />
-            <FeatureCard 
-              icon={Terminal} 
-              title="Live Terminal Execution" 
-              description="Execute code directly in the cloud-connected sandbox. Run JavaScript, Python, Bash, or inspect outputs on the fly."
-              delay={0.1}
-            />
-            <FeatureCard 
-              icon={Mic} 
-              title="Built-in Voice Chat" 
-              description="Connect audio channels directly in the workspace using peer-to-peer WebRTC without needing third-party meeting apps."
-              delay={0.2}
-            />
-            <FeatureCard 
-              icon={Users} 
-              title="Talent Discovery" 
-              description="Explore verified developer and employer portfolios. Filter by domain, skill, country, or city with interactive 3D Dev Cards."
-              delay={0.3}
-            />
-            <FeatureCard 
-              icon={Briefcase} 
-              title="Employer Dual View" 
-              description="Toggle directly to an Employer perspective at any moment to see recruiter dashboards, talent pipelines, and direct hiring invitations."
-              delay={0.4}
-            />
-            <FeatureCard 
-              icon={Award} 
-              title="Hall of Fame & Credits" 
-              description="Every completed project archives its full contributor roster and credits, immortalizing real work and team achievements."
-              delay={0.5}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Security & Architecture */}
-      <section className="w-full px-4 sm:px-8 md:px-24 py-16 sm:py-24 md:py-32 relative z-10">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Vercel-Style Live Workspace Preview Window */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-6 sm:space-y-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+            className="relative z-10 max-w-4xl mx-auto rounded-xl border border-white/15 bg-[#0a0a0a] shadow-[0_24px_80px_rgba(0,0,0,0.85)] overflow-hidden"
           >
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tighter font-mono">Engineered for Scale & Speed</h2>
-            <div className="flex gap-4 items-start">
-              <div className="p-3 bg-white/5 rounded-xl shrink-0"><Lock className="text-purple-400" size={24} /></div>
-              <div>
-                <h4 className="text-lg sm:text-xl font-bold text-white mb-1.5 sm:mb-2">Isolated Live Rooms</h4>
-                <p className="text-gray-400 text-sm sm:text-base leading-relaxed">Protected by stateful WebSockets and room-scoped event dispatching. Workspaces maintain isolation and sub-millisecond sync.</p>
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#050505]">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                <span className="ml-3 text-xs font-mono text-zinc-400">workspace.js — vyoma-live-room</span>
+              </div>
+              <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-white/10 bg-white/[0.03] text-emerald-400">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  3 Connected
+                </span>
               </div>
             </div>
-            <div className="flex gap-4 items-start">
-              <div className="p-3 bg-white/5 rounded-xl shrink-0"><Globe className="text-blue-400" size={24} /></div>
-              <div>
-                <h4 className="text-lg sm:text-xl font-bold text-white mb-1.5 sm:mb-2">Immediate Access</h4>
-                <p className="text-gray-400 text-sm sm:text-base leading-relaxed">No credentials or passwords required. Browse the live projects, join interactive sessions, and view demo engineering profiles right away.</p>
-              </div>
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative"
-          >
-            <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/20 to-purple-500/20 blur-[100px] rounded-full"></div>
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 relative z-10 flex items-center justify-center min-h-[260px] sm:min-h-[300px]">
-               <div className="text-center">
-                 <div className="inline-block p-5 sm:p-6 bg-black/50 rounded-full border border-white/10 mb-5 sm:mb-6">
-                   <Code2 size={40} className="text-cyan-400 sm:w-12 sm:h-12" />
-                 </div>
-                 <h3 className="text-xl sm:text-2xl font-bold uppercase tracking-widest text-white font-mono">Cloud Architecture</h3>
-               </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="w-full px-4 sm:px-8 md:px-24 py-16 sm:py-24 md:py-32 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-cyan-900/20 z-0"></div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-4xl mx-auto text-center relative z-10"
-        >
-          <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold uppercase tracking-tighter mb-6 sm:mb-8 font-mono">Stop Reading.<br/>Start Building.</h2>
-          <p className="text-base sm:text-xl text-gray-400 mb-8 sm:mb-12">Dive into active collaboration rooms or initialize a workspace.</p>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center w-full sm:w-auto max-w-md sm:max-w-none mx-auto">
-            <Link to="/projects" className="bg-white text-black px-8 sm:px-10 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm uppercase tracking-widest font-bold hover:scale-105 transition-transform flex items-center justify-center gap-2">
-              Explore Live Rooms <ArrowRight size={16} />
+            <div className="grid grid-cols-1 md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-white/10">
+              <div className="md:col-span-3 p-5 sm:p-6 font-mono text-xs sm:text-[13px] leading-6 text-zinc-300">
+                <p><span className="text-zinc-500">1</span>  <span className="text-sky-400">import</span> {'{'} createRoom, execute {'}'} <span className="text-sky-400">from</span> <span className="text-emerald-400">&apos;@vyoma/sdk&apos;</span>;</p>
+                <p><span className="text-zinc-500">2</span></p>
+                <p><span className="text-zinc-500">3</span>  <span className="text-purple-400">const</span> room = <span className="text-sky-400">await</span> createRoom({'{'}</p>
+                <p><span className="text-zinc-500">4</span>    collaborators: [<span className="text-emerald-400">&quot;Ayush&quot;</span>, <span className="text-emerald-400">&quot;Sarah&quot;</span>],</p>
+                <p><span className="text-zinc-500">5</span>    sandbox: <span className="text-amber-300">&quot;node-20&quot;</span>,</p>
+                <p><span className="text-zinc-500">6</span>    voiceChannel: <span className="text-sky-400">true</span></p>
+                <p><span className="text-zinc-500">7</span>  {'}'});</p>
+                <p><span className="text-zinc-500">8</span>  <span className="text-sky-400">await</span> execute(room.entry);</p>
+              </div>
+              <div className="md:col-span-2 p-5 sm:p-6 bg-black/50 font-mono text-xs space-y-2.5">
+                <div className="text-zinc-500 uppercase tracking-wider text-[10px]">Sandbox Output</div>
+                <p className="text-zinc-400">$ vyoma run workspace.js</p>
+                <p className="text-emerald-400">✓ Room synced in 12ms</p>
+                <p className="text-emerald-400">✓ WebRTC audio mesh ready</p>
+                <p className="text-zinc-300">→ Listening on room/proj-realtime-canvas</p>
+              </div>
+            </div>
+          </motion.div>
+        </section>
+
+        {/* Bento Feature Grid */}
+        <section className="relative border-b border-white/10">
+          <GridCrosshair position="-top-2.5 -left-2.5" />
+          <GridCrosshair position="-top-2.5 -right-2.5" />
+
+          <div className="px-5 sm:px-12 py-12 border-b border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2">Core Platform</p>
+              <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-white">
+                Everything you need to build together.
+              </h2>
+            </div>
+            <p className="text-sm text-zinc-400 max-w-md">
+              Zero sign-in friction. Jump directly into live workspaces, test code in isolated sandboxes, and connect with verified builders.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <BentoFeature
+              icon={Code2}
+              title="Real-Time Workspaces"
+              badge="Socket.IO"
+              description="Multi-cursor Monaco editing, file tree management, and sub-millisecond synchronization for up to 4 collaborators per room."
+            />
+            <BentoFeature
+              icon={Terminal}
+              title="Sandboxed Execution"
+              badge="Node & Python"
+              description="Run JavaScript and Python directly in isolated server sandboxes with strict timeouts, output caps, and rate limiting."
+            />
+            <BentoFeature
+              icon={Mic}
+              title="Built-in Voice Chat"
+              badge="WebRTC"
+              description="Peer-to-peer audio channels inside every collaboration room without leaving the IDE or installing external tools."
+            />
+            <BentoFeature
+              icon={ShoppingBag}
+              title="Project Marketplace"
+              badge="Sale & Auction"
+              description="List completed personal or team builds for fixed-price purchase or timed live auctions with automatic resolution."
+            />
+            <BentoFeature
+              icon={Briefcase}
+              title="Developer & Employer View"
+              badge="Dual Mode"
+              description="Switch perspectives instantaneously to inspect talent pipelines, filter by domain or city, and send hiring invites."
+            />
+            <BentoFeature
+              icon={Award}
+              title="Hall of Fame & Credits"
+              badge="Verified"
+              description="Every completed project archives its full contributor roster and engineering roles to preserve team attribution."
+            />
+          </div>
+        </section>
+
+        {/* Infrastructure & Scale Section */}
+        <section className="relative border-b border-white/10 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+          <GridCrosshair position="-top-2.5 -left-2.5" />
+          <GridCrosshair position="-top-2.5 -right-2.5" />
+
+          <div className="p-8 sm:p-12 space-y-8">
+            <div>
+              <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2">Architecture</p>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-white">
+                Engineered for isolation, speed, and instant access.
+              </h2>
+            </div>
+
+            <div className="space-y-6">
+              <div className="flex gap-4 items-start">
+                <div className="p-2.5 rounded-lg border border-white/10 bg-[#0a0a0a] text-zinc-300 shrink-0">
+                  <Lock size={18} />
+                </div>
+                <div>
+                  <h4 className="text-sm font-semibold text-white mb-1">Room-Scoped Isolation</h4>
+                  <p className="text-sm text-zinc-400 leading-relaxed">
+                    Stateful WebSocket rooms enforce per-file and total storage caps alongside path-traversal sanitization.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-4 items-start">
+                <div className="p-2.5 rounded-lg border border-white/10 bg-[#0a0a0a] text-zinc-300 shrink-0">
+                  <Globe size={18} />
+                </div>
+                <div>
+                  <h4 className="text-sm font-semibold text-white mb-1">Immediate Preview Access</h4>
+                  <p className="text-sm text-zinc-400 leading-relaxed">
+                    Explore active rooms, browse the Marketplace, and inspect talent profiles immediately without credential gates.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-8 sm:p-12 flex items-center justify-center bg-[#050505]">
+            <div className="w-full max-w-md rounded-xl border border-white/10 bg-[#0a0a0a] p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="text-xs font-mono text-zinc-400 flex items-center gap-2">
+                  <Cpu size={14} className="text-white" /> Runtime Telemetry
+                </span>
+                <span className="text-[11px] font-mono text-emerald-400">Healthy</span>
+              </div>
+              <div className="space-y-3 text-xs font-mono">
+                <div className="flex justify-between py-1.5 border-b border-white/5">
+                  <span className="text-zinc-500">Sync Transport</span>
+                  <span className="text-zinc-200">Socket.IO WebSocket</span>
+                </div>
+                <div className="flex justify-between py-1.5 border-b border-white/5">
+                  <span className="text-zinc-500">Execution Sandbox</span>
+                  <span className="text-zinc-200">Node.js / Python 3 (2s cap)</span>
+                </div>
+                <div className="flex justify-between py-1.5 border-b border-white/5">
+                  <span className="text-zinc-500">Audio Mesh</span>
+                  <span className="text-zinc-200">Peer-to-Peer WebRTC</span>
+                </div>
+                <div className="flex justify-between py-1.5">
+                  <span className="text-zinc-500">Database Layer</span>
+                  <span className="text-zinc-200">PostgreSQL + JSON Fallback</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom CTA Section */}
+        <section className="relative px-5 sm:px-12 py-16 sm:py-24 text-center">
+          <GridCrosshair position="-top-2.5 -left-2.5" />
+          <GridCrosshair position="-top-2.5 -right-2.5" />
+
+          <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-white mb-4">
+            Ready to build?
+          </h2>
+          <p className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-8">
+            Join an active collaboration room, initialize a new workspace, or explore projects on the Marketplace.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link
+              to="/projects"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-white text-black text-sm font-medium hover:bg-zinc-200 transition-colors"
+            >
+              Explore Live Rooms <ArrowRight size={15} />
             </Link>
-            <Link to="/create" className="glass-btn px-8 sm:px-10 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm uppercase tracking-widest font-bold hover:scale-105 transition-transform flex items-center justify-center gap-2 text-white">
-              Launch New Workspace <Code2 size={16} />
+            <Link
+              to="/hire"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full border border-white/15 bg-[#0a0a0a] text-white text-sm font-medium hover:border-white/30 transition-colors"
+            >
+              <Users size={15} /> Talent Network
             </Link>
           </div>
-        </motion.div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 };

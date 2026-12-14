@@ -44,89 +44,124 @@ const Navbar = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none flex justify-center px-2.5 sm:px-4">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+          scrolled
+            ? 'bg-black/85 backdrop-blur-xl border-b border-white/10'
+            : 'bg-black/60 backdrop-blur-md border-b border-white/[0.06]'
+        }`}
+      >
         <nav
           aria-label="Main navigation"
-          className={`pointer-events-auto apple-liquid-nav apple-nav-font ${
-            scrolled ? 'scrolled mt-2 sm:mt-2.5 py-1.5 px-3 sm:px-5' : 'mt-3 sm:mt-4 py-2 px-3.5 sm:px-6'
-          } flex items-center justify-between gap-3 sm:gap-6 mx-auto`}
+          className="max-w-7xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between gap-4"
         >
-          {/* Left: Brand with Cyan Glow Dot — "Vyoma" (TriOptus removed) */}
-          <Link to="/" className="flex items-center gap-2.5 py-1 group shrink-0">
-            <span className="logo-dot-cyan" title="Live Ecosystem" />
-            <div className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center relative">
-              <img 
-                src="/logo-mark-cyan.png" 
-                alt="Vyoma Logo" 
-                className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(14,165,233,0.4)] group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-            <span className="text-sm sm:text-base font-bold tracking-tight text-white group-hover:text-cyan-400 transition-colors apple-nav-font">
+          {/* Left: Vercel-inspired Triangle Mark + Vyoma Wordmark */}
+          <Link to="/" className="flex items-center gap-2.5 group shrink-0">
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="18"
+              viewBox="0 0 76 65"
+              fill="none"
+              className="text-white group-hover:scale-105 transition-transform duration-200"
+            >
+              <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="currentColor" />
+            </svg>
+            <span className="text-sm font-semibold tracking-tight text-white">
               Vyoma
+            </span>
+            <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 border border-white/10 rounded-md bg-white/[0.03]">
+              DEV
             </span>
           </Link>
 
-          {/* Center: Desktop Navigation Links (Apple Liquid Glass Pills for each menu) */}
-          <div className="hidden lg:flex items-center gap-1.5 xl:gap-2">
+          {/* Center: Clean Vercel-style Nav Links */}
+          <div className="hidden lg:flex items-center gap-1">
             <Link
               to="/"
-              className={`apple-liquid-pill ${location.pathname === '/' ? 'active' : ''}`}
+              className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
+                location.pathname === '/'
+                  ? 'text-white bg-white/10'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
             >
               Home
             </Link>
 
             <Link
               to="/projects"
-              className={`apple-liquid-pill ${location.pathname === '/projects' ? 'active' : ''}`}
+              className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
+                location.pathname === '/projects'
+                  ? 'text-white bg-white/10'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
             >
               Live Rooms
             </Link>
 
             <Link
               to="/hall-of-fame"
-              className={`apple-liquid-pill ${location.pathname === '/hall-of-fame' ? 'active' : ''}`}
+              className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
+                location.pathname === '/hall-of-fame'
+                  ? 'text-white bg-white/10'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
             >
               Hall of Fame
             </Link>
 
             <Link
               to="/marketplace"
-              className={`apple-liquid-pill ${location.pathname === '/marketplace' ? 'active' : ''}`}
+              className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
+                location.pathname === '/marketplace'
+                  ? 'text-white bg-white/10'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
             >
               Marketplace
             </Link>
 
             <Link
               to="/create"
-              className={`apple-liquid-pill ${location.pathname === '/create' ? 'active' : ''}`}
+              className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
+                location.pathname === '/create'
+                  ? 'text-white bg-white/10'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
             >
               Workspace
             </Link>
 
             <Link
               to="/chat"
-              className={`apple-liquid-pill ${location.pathname === '/chat' ? 'active' : ''}`}
+              className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
+                location.pathname === '/chat'
+                  ? 'text-white bg-white/10'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
             >
               Messages
             </Link>
           </div>
 
-          {/* Right: Apple Liquid Glass Action Pills */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            {/* View Switcher Capsule Button */}
+          {/* Right: Monochrome & Liquid Glass Action Controls */}
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={toggleViewMode}
-              className="apple-liquid-pill hidden md:inline-flex"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-zinc-300 border border-white/10 bg-[#0a0a0a] hover:border-white/25 hover:text-white transition-colors cursor-pointer"
               title="Toggle between Developer and Employer perspective"
             >
-              <ArrowLeftRight size={12} className="text-[#38bdf8]" />
-              <span>View: {isEmployer ? 'Employer' : 'Developer'}</span>
+              <ArrowLeftRight size={12} className="text-zinc-400" />
+              <span>{isEmployer ? 'Employer' : 'Developer'}</span>
             </button>
 
-            {/* Talent / Hire CTA Capsule Button */}
             <Link
               to="/hire"
-              className={`apple-liquid-pill hidden sm:inline-flex ${location.pathname === '/hire' ? 'active' : ''}`}
+              className={`hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                location.pathname === '/hire'
+                  ? 'bg-white text-black font-semibold'
+                  : 'bg-white text-black hover:bg-zinc-200 font-semibold'
+              }`}
             >
               {isEmployer ? 'Hire Talent' : 'Talent Network'}
             </Link>
