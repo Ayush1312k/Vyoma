@@ -18,17 +18,23 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { API_URL } from '../config';
 
-const MORPH_EASE = [0.22, 1, 0.36, 1];
-const COLLAPSED_WIDTH = 76;
+const MORPH_TRANSITION = {
+  duration: 0.32,
+  ease: [0.22, 1, 0.36, 1],
+};
+const COLLAPSED_WIDTH = 56;
+const COLLAPSED_HEIGHT = 36;
 
 const Navbar = () => {
   const [activePanel, setActivePanel] = useState(null); // null | 'menu' | 'notifications'
   const [expandedWidth, setExpandedWidth] = useState(400);
+  const [expandedHeight, setExpandedHeight] = useState(420);
   const location = useLocation();
   const { user, toggleViewMode } = useAuth();
   const isEmployer = user?.accountType === 'employer';
   const [notifications, setNotifications] = useState([]);
   const navRef = useRef(null);
+  const contentRef = useRef(null);
 
   useEffect(() => {
     const updateWidth = () => {
@@ -38,6 +44,20 @@ const Navbar = () => {
     window.addEventListener('resize', updateWidth);
     return () => window.removeEventListener('resize', updateWidth);
   }, []);
+
+  useEffect(() => {
+    if (!activePanel || !contentRef.current) return;
+    const measure = () => {
+      if (contentRef.current) {
+        const maxH = Math.floor(window.innerHeight * 0.78);
+        setExpandedHeight(Math.min(contentRef.current.scrollHeight + 44, maxH));
+      }
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(contentRef.current);
+    return () => ro.disconnect();
+  }, [activePanel, expandedWidth, notifications.length]);
 
   useEffect(() => {
     fetch(`${API_URL}/api/notifications`, {
@@ -125,32 +145,40 @@ const Navbar = () => {
           initial={false}
           animate={{
             width: isExpanded ? expandedWidth : COLLAPSED_WIDTH,
-            borderRadius: isExpanded ? 22 : 0,
+            height: isExpanded ? expandedHeight : COLLAPSED_HEIGHT,
+            borderRadius: isExpanded ? 22 : 8,
+            backgroundColor: isExpanded ? 'rgba(0, 0, 0, 0.45)' : 'rgba(0, 0, 0, 0)',
+            borderColor: isExpanded ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 0)',
           }}
-          transition={{ duration: 0.3, ease: MORPH_EASE }}
-          className={`absolute top-0 right-0 z-50 overflow-hidden transition-colors duration-200 ${
-            isExpanded
-              ? 'bg-black/40 backdrop-blur-xl border border-white/25 shadow-[0_20px_50px_rgba(0,0,0,0.45)]'
-              : 'bg-transparent border-0 shadow-none'
-          }`}
+          transition={MORPH_TRANSITION}
+          style={{
+            borderWidth: 1,
+            borderStyle: 'solid',
+            backdropFilter: isExpanded ? 'blur(20px)' : 'none',
+            WebkitBackdropFilter: isExpanded ? 'blur(20px)' : 'none',
+            boxShadow: isExpanded ? '0 20px 50px rgba(0, 0, 0, 0.45)' : 'none',
+          }}
+          className="absolute top-0 right-0 z-50 overflow-hidden"
         >
-          {/* Top Trigger Row (pinned top-right) */}
+          {/* Top Trigger Row (pinned top-right, never shifts) */}
           <div
-            className={`flex items-center ${
-              isExpanded ? 'justify-between px-4 py-2.5 border-b border-white/10' : 'justify-end'
+            className={`h-9 flex items-center justify-between transition-colors duration-200 ${
+              isExpanded ? 'px-4 h-11 border-b border-white/10' : 'px-0'
             }`}
           >
-            {isExpanded && (
-              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
-                {activePanel === 'notifications' ? 'Notifications' : 'Menu'}
-              </span>
-            )}
+            <span
+              className={`text-xs font-semibold uppercase tracking-wider text-zinc-300 transition-opacity duration-200 ${
+                isExpanded ? 'opacity-100' : 'opacity-0 pointer-events-none w-0 overflow-hidden'
+              }`}
+            >
+              {activePanel === 'notifications' ? 'Notifications' : 'Menu'}
+            </span>
 
             <button
               onClick={toggleMenu}
               aria-label={isExpanded ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isExpanded}
-              className={`relative inline-flex items-center justify-end gap-1.5 text-sm font-medium tracking-wide transition-colors cursor-pointer ${
+              className={`ml-auto inline-flex items-center justify-end gap-1.5 text-sm font-medium tracking-wide transition-colors cursor-pointer ${
                 isExpanded
                   ? 'text-xs text-zinc-200 hover:text-white py-1 px-1'
                   : 'h-9 px-1 text-white/90 hover:text-white'
@@ -164,19 +192,21 @@ const Navbar = () => {
             </button>
           </div>
 
-          {/* Smoothly Expanding Morph Body */}
+          {/* Fixed-width Inner Body (prevents text reflow during width morph) */}
           <AnimatePresence initial={false}>
             {isExpanded && (
               <motion.div
                 key="morph-body"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.28, ease: MORPH_EASE }}
-                className="overflow-hidden"
+                ref={contentRef}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                style={{ width: expandedWidth - 2 }}
+                className="overflow-y-auto max-h-[calc(78vh-44px)]"
               >
                 {activePanel === 'menu' ? (
-                  <div className="p-4 max-h-[75vh] overflow-y-auto space-y-3">
+                  <div className="p-4 space-y-3">
                     {/* Profile & Quick Actions */}
                     <div className="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-white/[0.06] border border-white/10">
                       <div className="flex items-center gap-2.5 min-w-0">

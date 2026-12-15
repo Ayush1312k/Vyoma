@@ -108,7 +108,7 @@ const Footer = () => {
 
   return (
     <>
-      <footer className="w-full border-t border-white/15 bg-black/25 backdrop-blur-xl py-12 sm:py-16 px-4 sm:px-6 relative z-10 mt-auto">
+      <footer className="w-full border-t border-white/15 bg-transparent py-12 sm:py-16 px-4 sm:px-6 relative z-10 mt-auto">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
             {/* Brand Column */}
