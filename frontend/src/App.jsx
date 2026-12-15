@@ -21,6 +21,10 @@ function AppContent() {
   const isFullScreenApp = location.pathname.startsWith('/room/') || location.pathname === '/chat';
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  useEffect(() => {
     let animationFrameId;
     const handleMouseMove = (e) => {
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
@@ -51,13 +55,9 @@ function AppContent() {
       <Toaster position="bottom-right" />
       <div className="min-h-screen bg-transparent text-white flex flex-col relative overflow-hidden">
         <div className="global-torch"></div>
-        <div className="bg-blobs">
-          <div className="blob-1"></div>
-          <div className="blob-2"></div>
-          <div className="blob-3"></div>
-        </div>
+        <div aria-hidden="true" className="home-grain-backdrop" />
         <Navbar />
-        <main className={`flex-grow ${isFullScreenApp ? 'pt-16 sm:pt-20' : 'pt-20'}`}>
+        <main className={`relative z-10 flex-grow ${isFullScreenApp ? 'pt-2' : 'pt-4'}`}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/profile" element={<Profile />} />
@@ -75,7 +75,11 @@ function AppContent() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
-        {!isFullScreenApp && <Footer />}
+        {!isFullScreenApp && (
+          <div className="relative z-10">
+            <Footer />
+          </div>
+        )}
       </div>
     </>
   );

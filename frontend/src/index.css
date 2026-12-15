@@ -72,11 +72,11 @@ code, pre, .font-mono {
    Vercel Geist Card Architecture (Pure Void, 1px Hairline Borders & Precision)
    ========================================================================== */
 :root {
-  --card-3d-bg: #0a0a0a;
-  --card-3d-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
-  --card-3d-border: rgba(255, 255, 255, 0.1);
-  --card-3d-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-  --card-3d-shadow-hover: 0 12px 36px rgba(0, 0, 0, 0.75);
+  --card-3d-bg: rgba(10, 10, 10, 0.42);
+  --card-3d-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  --card-3d-border: rgba(255, 255, 255, 0.14);
+  --card-3d-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --card-3d-shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.5);
 }
 
 .card-3d,
@@ -84,8 +84,8 @@ code, pre, .font-mono {
 .glass-panel {
   background: var(--card-3d-bg);
   background-image: var(--card-3d-gradient);
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--card-3d-border) !important;
   box-shadow: var(--card-3d-shadow) !important;
   position: relative;
@@ -97,10 +97,10 @@ code, pre, .font-mono {
 .glass-panel:hover,
 .card-3d:hover,
 .three-d-card:hover {
-  background: #0f0f0f;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 100%);
+  background: rgba(18, 18, 18, 0.54);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 100%);
   transform: translateY(-2px) translateZ(0);
-  border-color: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
   box-shadow: var(--card-3d-shadow-hover) !important;
 }
 
@@ -186,7 +186,7 @@ code, pre, .font-mono {
 .home-grain-backdrop {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background-color: #070707;
   background-image: url('/home-bg.jpg');
@@ -200,7 +200,7 @@ code, pre, .font-mono {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.3);
 }
 
 .blob-1,
@@ -216,15 +216,15 @@ code, pre, .font-mono {
   background-size: 48px 48px;
 }
 
-/* Solid Vercel Pill Control (No Glassmorphism) */
+/* Translucent Blurred Pill Control */
 .pill-3d,
 .glass-pill {
-  background: #0a0a0a;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 10, 10, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
-  color: #a1a1aa;
+  color: #d4d4d8;
   transition: all 0.2s ease;
   cursor: pointer;
   position: relative;
@@ -234,7 +234,7 @@ code, pre, .font-mono {
 
 .glass-pill:hover,
 .pill-3d:hover {
-  background: #141414;
+  background: rgba(20, 20, 20, 0.55);
   border-color: rgba(255, 255, 255, 0.28);
   color: #ffffff;
 }
