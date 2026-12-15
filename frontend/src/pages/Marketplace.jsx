@@ -98,7 +98,7 @@ const PaymentModal = ({ listing, onClose, onPay }) => {
              Cancel
            </button>
            <button 
-             className="flex-1 py-3 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 font-bold text-white hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(16,185,129,0.4)]"
+             className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#e7dfd3]/60 to-[#9b9286]/60 font-bold text-white hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(16,185,129,0.4)]"
              onClick={() => {
                if (!cardDetails.number || !cardDetails.name || !cardDetails.expiry || !cardDetails.cvc) {
                  toast.error("Please fill out all card details");
@@ -151,7 +151,7 @@ const Countdown = ({ expiresAt }) => {
   }, [expiresAt]);
 
   return timeLeft ? (
-    <span className="text-purple-400 font-mono text-[10px] bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20 shadow-sm animate-pulse">
+    <span className="text-[#e7dfd3] font-mono text-[10px] bg-[#e7dfd3]/10 px-2 py-0.5 rounded-md border border-[#e7dfd3]/25 shadow-sm animate-pulse">
       {timeLeft}
     </span>
   ) : null;
@@ -318,7 +318,7 @@ const Marketplace = () => {
                 if(!isAuthenticated) { toast.error("Please log in first"); return; }
                 setShowCreateModal(true);
               }}
-              className="glass-btn px-6 py-2.5 text-sm font-semibold flex items-center gap-2 text-cyan-200"
+              className="glass-btn px-6 py-2.5 text-sm font-semibold flex items-center gap-2 text-[#e7dfd3]"
             >
               <Plus size={18} /> Create Listing
             </button>
@@ -350,11 +350,11 @@ const Marketplace = () => {
         {/* Listings Grid */}
         {loading ? (
           <div className="flex justify-center py-20">
-            <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-blue-500"></div>
+            <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#e7dfd3]/25"></div>
           </div>
         ) : filteredListings.length === 0 ? (
           <div className="text-center py-20 glass-panel rounded-3xl border border-white/15 shadow-xl">
-            <ShoppingCart size={48} className="mx-auto mb-4 text-blue-400" />
+            <ShoppingCart size={48} className="mx-auto mb-4 text-[#e7dfd3]" />
             <h3 className="text-3xl font-extrabold text-white mb-2">No listings found</h3>
             <p className="text-white text-base md:text-lg font-medium mt-2 opacity-95">Be the first to sell a project!</p>
           </div>
@@ -372,9 +372,9 @@ const Marketplace = () => {
                   {/* Badge */}
                   <div className="absolute top-4 left-4">
                     {listing.listingType === 'sale' ? (
-                      <span className="bg-green-500/90 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">For Sale</span>
+                      <span className="bg-[#e7dfd3]/90 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">For Sale</span>
                     ) : (
-                      <span className="bg-purple-500/90 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">Auction</span>
+                      <span className="bg-[#e7dfd3]/90 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">Auction</span>
                     )}
                   </div>
                   <div className="absolute top-4 right-4">
@@ -389,9 +389,9 @@ const Marketplace = () => {
                     <h3 className="text-xl font-bold truncate pr-2" title={listing.title}>{listing.title}</h3>
                     <div className="flex shrink-0">
                       {listing.type === 'personal' ? (
-                        <span className="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-1 rounded-full border border-blue-500/20 flex items-center gap-1"><User size={10} /> Personal</span>
+                        <span className="text-[10px] bg-[#e7dfd3]/15 text-[#e7dfd3] px-2 py-1 rounded-full border border-[#e7dfd3]/25 flex items-center gap-1"><User size={10} /> Personal</span>
                       ) : (
-                        <span className="text-[10px] bg-amber-500/20 text-amber-400 px-2 py-1 rounded-full border border-amber-500/20 flex items-center gap-1"><Users size={10} /> Team</span>
+                        <span className="text-[10px] bg-[#e7dfd3]/15 text-[#e7dfd3] px-2 py-1 rounded-full border border-[#e7dfd3]/25 flex items-center gap-1"><Users size={10} /> Team</span>
                       )}
                     </div>
                   </div>
@@ -408,7 +408,7 @@ const Marketplace = () => {
                       {listing.listingType === 'sale' ? (
                         <>
                           <div className="text-xs text-gray-500 uppercase tracking-wider">Price</div>
-                          <div className="text-xl font-bold text-green-400">${listing.price}</div>
+                          <div className="text-xl font-bold text-[#e7dfd3]">${listing.price}</div>
                         </>
                       ) : (
                         <>
@@ -416,7 +416,7 @@ const Marketplace = () => {
                             <span>Current Bid</span>
                             {listing.expiresAt && <Countdown expiresAt={listing.expiresAt} />}
                           </div>
-                          <div className="text-xl font-bold text-purple-400">${listing.currentBid}</div>
+                          <div className="text-xl font-bold text-[#e7dfd3]">${listing.currentBid}</div>
                           {listing.highestBidder && <div className="text-[10px] text-gray-500">by {listing.highestBidder}</div>}
                         </>
                       )}
@@ -425,11 +425,11 @@ const Marketplace = () => {
                     <div>
                       {listing.status === 'active' && listing.creatorEmail !== user?.email ? (
                         listing.listingType === 'sale' ? (
-                          <button onClick={() => setCheckoutListing(listing)} className="bg-green-500 hover:bg-green-400 text-black font-bold px-4 py-2 rounded-xl text-sm transition-colors shadow-[0_0_15px_rgba(34,197,94,0.3)]">
+                          <button onClick={() => setCheckoutListing(listing)} className="bg-[#e7dfd3] hover:bg-[#e7dfd3] text-black font-bold px-4 py-2 rounded-xl text-sm transition-colors shadow-[0_0_15px_rgba(34,197,94,0.3)]">
                             Buy Now
                           </button>
                         ) : (
-                          <button onClick={() => handleBid(listing)} className="bg-purple-500 hover:bg-purple-400 text-white font-bold px-4 py-2 rounded-xl text-sm transition-colors shadow-[0_0_15px_rgba(168,85,247,0.3)]">
+                          <button onClick={() => handleBid(listing)} className="bg-[#e7dfd3] hover:bg-[#e7dfd3] text-white font-bold px-4 py-2 rounded-xl text-sm transition-colors shadow-[0_0_15px_rgba(168,85,247,0.3)]">
                             Place Bid
                           </button>
                         )
@@ -474,32 +474,32 @@ const Marketplace = () => {
               <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
                 <div>
                   <label className="block text-sm text-gray-400 mb-1">Project Title</label>
-                  <input type="text" value={title} onChange={e => setTitle(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500" placeholder="E.g., E-commerce Platform" />
+                  <input type="text" value={title} onChange={e => setTitle(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-600 focus:outline-none focus:border-[#e7dfd3]/25" placeholder="E.g., E-commerce Platform" />
                 </div>
                 <div>
                   <label className="block text-sm text-gray-400 mb-1">Description (Full Details)</label>
-                  <textarea value={description} onChange={e => setDescription(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 min-h-[100px]" placeholder="Describe your project, features, stack..." />
+                  <textarea value={description} onChange={e => setDescription(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-600 focus:outline-none focus:border-[#e7dfd3]/25 min-h-[100px]" placeholder="Describe your project, features, stack..." />
                 </div>
                 <div>
                   <label className="block text-sm text-gray-400 mb-1">Image URL (Optional)</label>
-                  <input type="text" value={imageLink} onChange={e => setImageLink(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500" placeholder="https://..." />
+                  <input type="text" value={imageLink} onChange={e => setImageLink(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-600 focus:outline-none focus:border-[#e7dfd3]/25" placeholder="https://..." />
                 </div>
                 <div>
                   <label className="block text-sm text-gray-400 mb-1">Demo/Working Link (Optional)</label>
-                  <input type="text" value={demoLink} onChange={e => setDemoLink(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500" placeholder="https://..." />
+                  <input type="text" value={demoLink} onChange={e => setDemoLink(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-600 focus:outline-none focus:border-[#e7dfd3]/25" placeholder="https://..." />
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm text-gray-400 mb-1">Ownership</label>
-                    <select value={projectType} onChange={e => setProjectType(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-blue-500">
+                    <select value={projectType} onChange={e => setProjectType(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-[#e7dfd3]/25">
                       <option value="personal">Personal Project</option>
                       <option value="team">Team Project</option>
                     </select>
                   </div>
                   <div>
                     <label className="block text-sm text-gray-400 mb-1">Listing Format</label>
-                    <select value={listingType} onChange={e => setListingType(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-blue-500">
+                    <select value={listingType} onChange={e => setListingType(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-[#e7dfd3]/25">
                       <option value="sale">Fixed Price Sale</option>
                       <option value="auction">Auction</option>
                     </select>
@@ -512,13 +512,13 @@ const Marketplace = () => {
                   </label>
                   <div className="relative">
                     <DollarSign size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-                    <input type="number" value={price} onChange={e => setPrice(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl pl-9 pr-4 py-2 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500" placeholder="0" />
+                    <input type="number" value={price} onChange={e => setPrice(e.target.value)} className="w-full bg-black/50 border border-white/10 rounded-xl pl-9 pr-4 py-2 text-white placeholder-gray-600 focus:outline-none focus:border-[#e7dfd3]/25" placeholder="0" />
                   </div>
                 </div>
               </div>
               <div className="p-6 border-t border-white/10 bg-black/40 flex justify-end gap-3">
                 <button onClick={() => setShowCreateModal(false)} className="px-4 py-2 text-gray-400 hover:text-white transition-colors">Cancel</button>
-                <button onClick={handleCreateListing} className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded-xl font-medium transition-colors shadow-lg">List Project</button>
+                <button onClick={handleCreateListing} className="bg-[#f5f2ec] hover:bg-white text-black px-6 py-2 rounded-xl font-medium transition-colors shadow-lg">List Project</button>
               </div>
             </motion.div>
           </div>
@@ -537,7 +537,7 @@ const Marketplace = () => {
               </div>
               <div className="p-6 space-y-4">
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Current Bid: <span className="text-purple-400 font-bold">${bidModalListing.currentBid}</span></label>
+                  <label className="block text-sm text-gray-400 mb-1">Current Bid: <span className="text-[#e7dfd3] font-bold">${bidModalListing.currentBid}</span></label>
                   <div className="relative">
                     <DollarSign size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
                     <input
@@ -545,7 +545,7 @@ const Marketplace = () => {
                       value={bidAmount}
                       onChange={e => setBidAmount(e.target.value)}
                       placeholder={`Must be higher than ${bidModalListing.currentBid}`}
-                      className="w-full bg-black/50 border border-white/10 rounded-xl pl-9 pr-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-purple-500"
+                      className="w-full bg-black/50 border border-white/10 rounded-xl pl-9 pr-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-[#e7dfd3]/25"
                       autoFocus
                     />
                   </div>
@@ -553,7 +553,7 @@ const Marketplace = () => {
               </div>
               <div className="p-6 border-t border-white/10 bg-black/40 flex justify-end gap-3">
                 <button onClick={() => { setBidModalListing(null); setBidAmount(''); }} className="px-4 py-2 text-gray-400 hover:text-white transition-colors">Cancel</button>
-                <button onClick={confirmBid} className="bg-purple-500 hover:bg-purple-400 text-white px-6 py-2 rounded-xl font-medium transition-colors shadow-lg">Confirm Bid</button>
+                <button onClick={confirmBid} className="bg-[#e7dfd3] hover:bg-[#e7dfd3] text-white px-6 py-2 rounded-xl font-medium transition-colors shadow-lg">Confirm Bid</button>
               </div>
             </motion.div>
           </div>

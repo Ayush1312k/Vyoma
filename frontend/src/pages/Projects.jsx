@@ -83,7 +83,7 @@ const Projects = () => {
     <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 max-w-6xl font-sans">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 sm:mb-12 gap-4 sm:gap-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-widest mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e7dfd3]/10 border border-[#e7dfd3]/25 text-[#e7dfd3] text-xs font-bold uppercase tracking-widest mb-3">
             <Sparkles size={13} /> Live Workspaces
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-2 text-white">Active Live Rooms</h1>
@@ -110,14 +110,14 @@ const Projects = () => {
       {loading ? (
         <div className="flex items-center justify-center py-20">
           <div className="flex flex-col items-center gap-4">
-            <RefreshCw size={32} className="text-cyan-400 animate-spin" />
+            <RefreshCw size={32} className="text-[#e7dfd3] animate-spin" />
             <p className="text-gray-400 text-sm">Synchronizing active rooms...</p>
           </div>
         </div>
       ) : projects.length === 0 ? (
         <div className="flex items-center justify-center py-16 sm:py-20">
           <div className="text-center p-6">
-            <Users size={48} className="mx-auto mb-4 text-cyan-400" />
+            <Users size={48} className="mx-auto mb-4 text-[#e7dfd3]" />
             <p className="text-white text-xl sm:text-2xl font-extrabold mb-2">No active rooms right now</p>
             <p className="text-gray-400 text-sm mb-6">Initialize a new workspace to start coding.</p>
             <Link to="/create" className="glass-btn px-6 py-3 text-white inline-flex items-center gap-2 font-bold">
@@ -140,11 +140,11 @@ const Projects = () => {
                   <div className="flex justify-between items-start mb-3 gap-2">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
-                        <h3 className="text-lg sm:text-2xl font-semibold group-hover:text-cyan-400 text-white transition-colors truncate">
+                        <h3 className="text-lg sm:text-2xl font-semibold group-hover:text-[#e7dfd3] text-white transition-colors truncate">
                           {proj.title}
                         </h3>
                         {proj.isDemo && (
-                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-widest shrink-0">
+                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 uppercase tracking-widest shrink-0">
                             demo
                           </span>
                         )}
@@ -152,7 +152,7 @@ const Projects = () => {
                       {proj.creatorName && (
                         <p className="text-xs text-gray-500 flex items-center gap-1 truncate">
                           Created by <span className="text-gray-300 font-medium truncate">{proj.creatorName}</span>
-                          {proj.isDemo && <span className="text-[9px] text-amber-400 uppercase shrink-0">[demo]</span>}
+                          {proj.isDemo && <span className="text-[9px] text-[#e7dfd3] uppercase shrink-0">[demo]</span>}
                         </p>
                       )}
                     </div>
@@ -185,10 +185,10 @@ const Projects = () => {
 
                 <div className="flex flex-wrap sm:flex-nowrap justify-between items-center gap-2 pt-4 sm:pt-5 border-t border-white/10">
                   <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-gray-400">
-                    <Users size={14} className="text-cyan-400 shrink-0" />
+                    <Users size={14} className="text-[#e7dfd3] shrink-0" />
                     <span>{proj.users || 1} / {proj.maxUsers || 4} Devs</span>
                   </div>
-                  <span className="flex items-center gap-1.5 text-xs font-semibold text-white group-hover:text-cyan-300 transition-colors">
+                  <span className="flex items-center gap-1.5 text-xs font-semibold text-white group-hover:text-[#e7dfd3] transition-colors">
                     Join Workspace <ArrowRight size={14} />
                   </span>
                 </div>

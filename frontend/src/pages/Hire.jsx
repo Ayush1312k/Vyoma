@@ -274,13 +274,13 @@ const ProfileCarouselModal = ({ profile, onClose }) => {
   const cards = [
     // Card 0: Avatar + Name
     <div className="glass-panel rounded-[2.5rem] w-full h-full p-8 flex flex-col items-center justify-center text-center relative overflow-hidden border border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.6)]">
-      <div className={`absolute top-0 left-0 w-full h-2 bg-gradient-to-r ${isEmp ? 'from-amber-400 to-orange-500' : 'from-cyan-400 to-blue-600'}`}></div>
-      <div className="absolute -top-32 -right-32 w-64 h-64 bg-cyan-500/20 rounded-full blur-[80px]"></div>
+      <div className={`absolute top-0 left-0 w-full h-2 bg-gradient-to-r ${isEmp ? 'from-[#e7dfd3]/60 to-[#9b9286]/60' : 'from-[#e7dfd3] to-[#9b9286]'}`}></div>
+      <div className="absolute -top-32 -right-32 w-64 h-64 bg-[#e7dfd3]/15 rounded-full blur-[80px]"></div>
       
       {profile.avatar ? (
         <img src={profile.avatar} alt={profile.name} className="w-32 h-32 rounded-full object-cover border-2 border-white/30 shadow-2xl mb-6 relative z-10" />
       ) : (
-        <div className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-5xl font-bold shadow-xl mb-6 relative z-10">
+        <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[#e7dfd3]/60 to-[#9b9286]/60 flex items-center justify-center text-5xl font-bold shadow-xl mb-6 relative z-10">
           {profile.initials}
         </div>
       )}
@@ -288,23 +288,23 @@ const ProfileCarouselModal = ({ profile, onClose }) => {
       <div className="flex items-center gap-2 mb-2 relative z-10">
         <h1 className="text-3xl font-bold tracking-tight uppercase text-white">{profile.name}</h1>
         {profile.isDemo && (
-          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-widest">
+          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 uppercase tracking-widest">
             demo
           </span>
         )}
       </div>
 
       <p className="text-gray-300 flex items-center gap-2 text-sm mb-2 relative z-10">
-        {isEmp ? <Building size={16} className="text-amber-400" /> : <Briefcase size={16} className="text-cyan-400" />}
+        {isEmp ? <Building size={16} className="text-[#e7dfd3]" /> : <Briefcase size={16} className="text-[#e7dfd3]" />}
         {profile.company ? `${profile.role} at ${profile.company}` : profile.role}
       </p>
 
       <span className={`flex items-center gap-1.5 text-xs px-3.5 py-1 rounded-full border relative z-10 mb-4 ${
         profile.status === 'Available' || profile.status === 'Actively Hiring'
-          ? 'text-green-400 bg-green-500/10 border-green-500/20'
+          ? 'text-[#e7dfd3] bg-[#e7dfd3]/10 border-[#e7dfd3]/25'
           : 'text-orange-400 bg-orange-500/10 border-orange-500/20'
       }`}>
-        <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> {profile.status}
+        <span className="w-2 h-2 rounded-full bg-[#e7dfd3] animate-pulse"></span> {profile.status}
       </span>
 
       <div className="flex items-center gap-1.5 text-gray-400 text-xs relative z-10">
@@ -314,13 +314,13 @@ const ProfileCarouselModal = ({ profile, onClose }) => {
 
     // Card 1: Contact Info
     <div className="glass-panel rounded-[2.5rem] w-full h-full p-8 flex flex-col relative overflow-hidden border border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.6)]">
-      <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-purple-400 to-pink-600"></div>
+      <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#e7dfd3]/60 via-white/30 to-[#c7c2ba]/60"></div>
       <h2 className="text-2xl font-bold mb-8 text-center uppercase tracking-widest border-b border-white/10 pb-4 relative z-10">Contact & Organization</h2>
       <div className="flex flex-col gap-6 relative z-10 flex-grow justify-center">
-        <div className="flex items-center gap-4 text-gray-300"><div className="p-3 bg-white/5 rounded-2xl"><Mail size={20} className="text-purple-400" /></div><span className="text-sm">{profile.email}</span></div>
-        <div className="flex items-center gap-4 text-gray-300"><div className="p-3 bg-white/5 rounded-2xl"><MapPin size={20} className="text-blue-400" /></div><span className="text-sm">{profile.city}, {profile.country}</span></div>
+        <div className="flex items-center gap-4 text-gray-300"><div className="p-3 bg-white/5 rounded-2xl"><Mail size={20} className="text-[#e7dfd3]" /></div><span className="text-sm">{profile.email}</span></div>
+        <div className="flex items-center gap-4 text-gray-300"><div className="p-3 bg-white/5 rounded-2xl"><MapPin size={20} className="text-[#e7dfd3]" /></div><span className="text-sm">{profile.city}, {profile.country}</span></div>
         <div className="flex items-center gap-4 text-gray-300">
-          <div className="p-3 bg-white/5 rounded-2xl">{isEmp ? <Building size={20} className="text-amber-400" /> : <Briefcase size={20} className="text-cyan-400" />}</div>
+          <div className="p-3 bg-white/5 rounded-2xl">{isEmp ? <Building size={20} className="text-[#e7dfd3]" /> : <Briefcase size={20} className="text-[#e7dfd3]" />}</div>
           <span className="text-sm">{profile.company || profile.role}</span>
         </div>
       </div>
@@ -328,14 +328,14 @@ const ProfileCarouselModal = ({ profile, onClose }) => {
 
     // Card 2: Projects / Open Roles
     <div className="glass-panel rounded-[2.5rem] w-full h-full p-8 flex flex-col relative overflow-hidden border border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.6)] overflow-y-auto">
-      <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-amber-400 to-orange-600"></div>
+      <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#e7dfd3]/60 via-white/30 to-[#c7c2ba]/60"></div>
       <h2 className="text-2xl font-bold mb-6 text-center uppercase tracking-widest border-b border-white/10 pb-3 relative z-10">
         {isEmp ? 'Open Roles & Focus' : 'Recent Work'}
       </h2>
       
       {isEmp ? (
         <div className="p-4 bg-white/5 border border-white/10 rounded-2xl mb-4 relative z-10">
-          <div className="text-xs uppercase tracking-widest text-amber-400 font-bold mb-1">Actively Recruiting</div>
+          <div className="text-xs uppercase tracking-widest text-[#e7dfd3] font-bold mb-1">Actively Recruiting</div>
           <p className="text-sm text-gray-200">{profile.openRoles || 'Full Stack & Cloud Engineers'}</p>
         </div>
       ) : (
@@ -353,7 +353,7 @@ const ProfileCarouselModal = ({ profile, onClose }) => {
         <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Domains & Focus</h3>
         <div className="flex flex-wrap gap-1.5">
           {(profile.domains || []).map(d => (
-            <span key={d} className="px-2.5 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-lg text-[10px]">{d}</span>
+            <span key={d} className="px-2.5 py-1 bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 rounded-lg text-[10px]">{d}</span>
           ))}
         </div>
       </div>
@@ -362,7 +362,7 @@ const ProfileCarouselModal = ({ profile, onClose }) => {
         <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Tech Stack</h3>
         <div className="flex flex-wrap gap-1.5">
           {(profile.techStack || []).map(t => (
-            <span key={t} className="px-2.5 py-1 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-lg text-[10px]">{t}</span>
+            <span key={t} className="px-2.5 py-1 bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 rounded-lg text-[10px]">{t}</span>
           ))}
         </div>
       </div>
@@ -370,7 +370,7 @@ const ProfileCarouselModal = ({ profile, onClose }) => {
 
     // Card 3: Social & Action
     <div className="glass-panel rounded-[2.5rem] w-full h-full p-8 flex flex-col relative overflow-hidden border border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.6)]">
-      <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-green-400 to-emerald-600"></div>
+      <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#e7dfd3]/60 via-white/30 to-[#c7c2ba]/60"></div>
       <h2 className="text-2xl font-bold mb-8 text-center uppercase tracking-widest border-b border-white/10 pb-4 relative z-10">Connect & Network</h2>
       
       <div className="flex justify-center flex-wrap gap-4 mb-8 relative z-10">
@@ -380,12 +380,12 @@ const ProfileCarouselModal = ({ profile, onClose }) => {
           </a>
         )}
         {profile.socials?.linkedin && (
-          <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" className="p-4 bg-white/5 rounded-2xl hover:bg-blue-500 hover:text-white transition-colors border border-white/10" title="LinkedIn">
+          <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" className="p-4 bg-white/5 rounded-2xl hover:bg-[#e7dfd3] hover:text-white transition-colors border border-white/10" title="LinkedIn">
             <Briefcase size={24} />
           </a>
         )}
         {profile.socials?.portfolio && (
-          <a href={profile.socials.portfolio} target="_blank" rel="noopener noreferrer" className="p-4 bg-white/5 rounded-2xl hover:bg-emerald-400 hover:text-black transition-colors border border-white/10" title="Portfolio">
+          <a href={profile.socials.portfolio} target="_blank" rel="noopener noreferrer" className="p-4 bg-white/5 rounded-2xl hover:bg-[#e7dfd3] hover:text-black transition-colors border border-white/10" title="Portfolio">
             <Globe size={24} />
           </a>
         )}
@@ -395,7 +395,7 @@ const ProfileCarouselModal = ({ profile, onClose }) => {
         <button onClick={(e) => handleActionClick(e, 'message')} className="glass-btn py-3 text-white font-bold text-xs relative hover:bg-white/10 transition-colors">
           Send Message
         </button>
-        <button onClick={(e) => handleActionClick(e, 'connect')} className="glass-btn py-3 text-cyan-300 font-bold text-xs relative hover:bg-white/10 transition-colors">
+        <button onClick={(e) => handleActionClick(e, 'connect')} className="glass-btn py-3 text-[#e7dfd3] font-bold text-xs relative hover:bg-white/10 transition-colors">
           {isEmp ? 'Apply to Roles' : 'Hire Developer'}
         </button>
       </div>
@@ -409,17 +409,17 @@ const ProfileCarouselModal = ({ profile, onClose }) => {
         initial={{ opacity: 0 }} 
         animate={{ opacity: 1 }} 
         exit={{ opacity: 0 }} 
-        className="absolute inset-0 bg-[#070a12]/85" 
+        className="absolute inset-0 bg-black/75 backdrop-blur-md" 
         onClick={onClose} 
       />
       {/* Dynamic ambient color glows behind the modal */}
       <div className={`absolute w-[450px] h-[450px] rounded-full blur-[140px] pointer-events-none opacity-40 transition-all ${
-        isEmp ? 'bg-amber-500/30' : 'bg-cyan-500/30'
+        isEmp ? 'bg-[#e7dfd3]/15' : 'bg-[#e7dfd3]/15'
       }`} />
-      <div className="absolute w-[350px] h-[350px] rounded-full blur-[120px] pointer-events-none opacity-30 bg-purple-500/25 -bottom-10 right-1/4" />
+      <div className="absolute w-[350px] h-[350px] rounded-full blur-[120px] pointer-events-none opacity-30 bg-[#e7dfd3]/15 -bottom-10 right-1/4" />
 
       <div className="relative z-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 md:gap-8 max-w-full">
-        <button onClick={prev} className="hidden sm:flex w-11 h-11 sm:w-12 sm:h-12 bg-[#141a28] border border-white/15 border-t-white/30 border-b-black shadow-[0_4px_12px_rgba(0,0,0,0.6)] rounded-full items-center justify-center text-white hover:bg-cyan-500 hover:text-black hover:border-cyan-400 hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all shrink-0"><ChevronLeft size={22} /></button>
+        <button onClick={prev} className="hidden sm:flex w-11 h-11 sm:w-12 sm:h-12 bg-black/45 backdrop-blur-xl border border-white/15 border-t-white/30 border-b-black shadow-[0_4px_12px_rgba(0,0,0,0.6)] rounded-full items-center justify-center text-white hover:bg-[#e7dfd3] hover:text-black hover:border-[#e7dfd3]/25 hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all shrink-0"><ChevronLeft size={22} /></button>
         <div className="relative w-[calc(100vw-3rem)] max-w-[320px] sm:w-[320px] md:w-[360px] h-[480px] sm:h-[520px]">
           <AnimatePresence mode="wait" custom={dir}>
             <motion.div key={cardIndex} custom={dir} variants={variants} initial="enter" animate="center" exit="exit" transition={{ type: "spring", stiffness: 300, damping: 25 }} className="absolute inset-0">
@@ -427,20 +427,20 @@ const ProfileCarouselModal = ({ profile, onClose }) => {
             </motion.div>
           </AnimatePresence>
           <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 flex items-center gap-3 z-20">
-            <button onClick={prev} className="sm:hidden w-8 h-8 bg-[#141a28] border border-white/15 border-t-white/30 border-b-black shadow-[0_4px_12px_rgba(0,0,0,0.6)] rounded-full flex items-center justify-center text-white" aria-label="Previous card">
+            <button onClick={prev} className="sm:hidden w-8 h-8 bg-black/45 backdrop-blur-xl border border-white/15 border-t-white/30 border-b-black shadow-[0_4px_12px_rgba(0,0,0,0.6)] rounded-full flex items-center justify-center text-white" aria-label="Previous card">
               <ChevronLeft size={16} />
             </button>
             <div className="flex gap-2">
               {[0,1,2,3].map(i => <div key={i} className={`h-2 rounded-full transition-all ${cardIndex === i ? 'bg-white w-6' : 'bg-white/30 w-2'}`}></div>)}
             </div>
-            <button onClick={next} className="sm:hidden w-8 h-8 bg-[#141a28] border border-white/15 border-t-white/30 border-b-black shadow-[0_4px_12px_rgba(0,0,0,0.6)] rounded-full flex items-center justify-center text-white" aria-label="Next card">
+            <button onClick={next} className="sm:hidden w-8 h-8 bg-black/45 backdrop-blur-xl border border-white/15 border-t-white/30 border-b-black shadow-[0_4px_12px_rgba(0,0,0,0.6)] rounded-full flex items-center justify-center text-white" aria-label="Next card">
               <ChevronRight size={16} />
             </button>
           </div>
         </div>
-        <button onClick={next} className="hidden sm:flex w-11 h-11 sm:w-12 sm:h-12 bg-[#141a28] border border-white/15 border-t-white/30 border-b-black shadow-[0_4px_12px_rgba(0,0,0,0.6)] rounded-full items-center justify-center text-white hover:bg-cyan-500 hover:text-black hover:border-cyan-400 hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all shrink-0"><ChevronRight size={22} /></button>
+        <button onClick={next} className="hidden sm:flex w-11 h-11 sm:w-12 sm:h-12 bg-black/45 backdrop-blur-xl border border-white/15 border-t-white/30 border-b-black shadow-[0_4px_12px_rgba(0,0,0,0.6)] rounded-full items-center justify-center text-white hover:bg-[#e7dfd3] hover:text-black hover:border-[#e7dfd3]/25 hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all shrink-0"><ChevronRight size={22} /></button>
       </div>
-      <button onClick={onClose} className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 sm:p-3 bg-[#141a28] hover:bg-white/20 rounded-full transition-colors z-30 text-gray-300 hover:text-white border border-white/15 shadow-lg"><X size={18} /></button>
+      <button onClick={onClose} className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 sm:p-3 bg-black/45 backdrop-blur-xl hover:bg-white/20 rounded-full transition-colors z-30 text-gray-300 hover:text-white border border-white/15 shadow-lg"><X size={18} /></button>
     </div>
   );
 };
@@ -499,16 +499,16 @@ const Hire = () => {
 
   return (
     <div className="min-h-[calc(100vh-80px)] bg-transparent py-8 sm:py-12 px-4 sm:px-6 lg:px-8 text-white relative overflow-hidden font-sans">
-      <div className="absolute top-0 right-0 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-amber-500/[0.03] rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="absolute top-0 right-0 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-[#e7dfd3]/[0.04] rounded-full blur-[120px] pointer-events-none"></div>
       <div className="max-w-6xl mx-auto relative z-10">
         
         {/* Header */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-widest mb-3 sm:mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e7dfd3]/10 border border-[#e7dfd3]/25 text-[#e7dfd3] text-xs font-bold uppercase tracking-widest mb-3 sm:mb-4">
             <Users size={14} /> Open Talent Directory
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-3 sm:mb-4">
-            Discover Talent & Recruiters<span className="text-amber-400">.</span>
+            Discover Talent & Recruiters<span className="text-[#e7dfd3]">.</span>
           </h1>
           <p className="text-gray-400 text-base sm:text-lg max-w-2xl">
             Browse verified developers, founders, and hiring directors. Click on any profile to explore interactive Dev Cards.
@@ -531,7 +531,7 @@ const Hire = () => {
             onClick={() => setActiveTab('developer')}
             className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 whitespace-nowrap ${
               activeTab === 'developer'
-                ? 'bg-cyan-500 text-black shadow-lg'
+                ? 'bg-[#e7dfd3] text-black shadow-lg'
                 : 'bg-white/5 text-gray-400 hover:text-white border border-white/10'
             }`}
           >
@@ -541,7 +541,7 @@ const Hire = () => {
             onClick={() => setActiveTab('employer')}
             className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 whitespace-nowrap ${
               activeTab === 'employer'
-                ? 'bg-amber-400 text-black shadow-lg'
+                ? 'bg-[#e7dfd3] text-black shadow-lg'
                 : 'bg-white/5 text-gray-400 hover:text-white border border-white/10'
             }`}
           >
@@ -551,7 +551,7 @@ const Hire = () => {
 
         {/* Filter Bar */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="glass-panel rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8">
-          <div className="flex items-center gap-2 mb-4"><Filter size={18} className="text-amber-400" /><span className="text-xs font-bold text-gray-300 uppercase tracking-widest">Filter Profiles</span></div>
+          <div className="flex items-center gap-2 mb-4"><Filter size={18} className="text-[#e7dfd3]" /><span className="text-xs font-bold text-gray-300 uppercase tracking-widest">Filter Profiles</span></div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs text-gray-500 mb-1.5">Role / Domain / Skill</label>
@@ -568,9 +568,9 @@ const Hire = () => {
           </div>
           {(selectedDomain || selectedCountry || cityInput) && (
             <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-white/5">
-              {selectedDomain && <span className="px-3 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full text-xs flex items-center gap-1"><Briefcase size={12} /> {selectedDomain}<button onClick={() => setSelectedDomain('')} className="ml-1 hover:text-white"><X size={12} /></button></span>}
-              {selectedCountry && <span className="px-3 py-1 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full text-xs flex items-center gap-1"><Globe size={12} /> {selectedCountry}<button onClick={() => setSelectedCountry('')} className="ml-1 hover:text-white"><X size={12} /></button></span>}
-              {cityInput && <span className="px-3 py-1 bg-green-500/10 text-green-400 border border-green-500/20 rounded-full text-xs flex items-center gap-1"><MapPin size={12} /> {cityInput}<button onClick={() => setCityInput('')} className="ml-1 hover:text-white"><X size={12} /></button></span>}
+              {selectedDomain && <span className="px-3 py-1 bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 rounded-full text-xs flex items-center gap-1"><Briefcase size={12} /> {selectedDomain}<button onClick={() => setSelectedDomain('')} className="ml-1 hover:text-white"><X size={12} /></button></span>}
+              {selectedCountry && <span className="px-3 py-1 bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 rounded-full text-xs flex items-center gap-1"><Globe size={12} /> {selectedCountry}<button onClick={() => setSelectedCountry('')} className="ml-1 hover:text-white"><X size={12} /></button></span>}
+              {cityInput && <span className="px-3 py-1 bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 rounded-full text-xs flex items-center gap-1"><MapPin size={12} /> {cityInput}<button onClick={() => setCityInput('')} className="ml-1 hover:text-white"><X size={12} /></button></span>}
               <button onClick={() => { setSelectedDomain(''); setSelectedCountry(''); setCityInput(''); }} className="text-xs text-gray-500 hover:text-white transition-colors">Clear All</button>
             </div>
           )}
@@ -596,17 +596,17 @@ const Hire = () => {
                   {profile.avatar ? (
                     <img src={profile.avatar} alt={profile.name} className="w-14 h-14 rounded-full object-cover border border-white/20 shadow-md shrink-0" />
                   ) : (
-                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-lg font-bold shrink-0">
+                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#e7dfd3]/60 to-[#9b9286]/60 flex items-center justify-center text-lg font-bold shrink-0">
                       {profile.initials}
                     </div>
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <h3 className="text-base font-semibold truncate group-hover:text-cyan-400 transition-colors text-white">
+                      <h3 className="text-base font-semibold truncate group-hover:text-[#e7dfd3] transition-colors text-white">
                         {profile.name}
                       </h3>
                       {profile.isDemo && (
-                        <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-widest shrink-0">
+                        <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 uppercase tracking-widest shrink-0">
                           demo
                         </span>
                       )}
@@ -623,7 +623,7 @@ const Hire = () => {
                 <div className="flex items-center gap-2 mb-4">
                   <span className={`text-[10px] px-2.5 py-0.5 rounded-full border ${
                     profile.status === 'Available' || profile.status === 'Actively Hiring'
-                      ? 'bg-green-500/10 text-green-400 border-green-500/20'
+                      ? 'bg-[#e7dfd3]/10 text-[#e7dfd3] border-[#e7dfd3]/25'
                       : 'bg-orange-500/10 text-orange-400 border-orange-500/20'
                   }`}>
                     {profile.status}
@@ -644,8 +644,8 @@ const Hire = () => {
 
                 {/* Recent Project or Open Roles */}
                 {profile.accountType === 'employer' ? (
-                  <div className="p-3 bg-amber-500/5 border border-amber-500/10 rounded-xl mb-4">
-                    <div className="text-[10px] text-amber-400 uppercase tracking-widest font-bold mb-1">Open Positions</div>
+                  <div className="p-3 bg-[#e7dfd3]/10 border border-[#e7dfd3]/25 rounded-xl mb-4">
+                    <div className="text-[10px] text-[#e7dfd3] uppercase tracking-widest font-bold mb-1">Open Positions</div>
                     <div className="text-xs text-gray-300 truncate">{profile.openRoles}</div>
                   </div>
                 ) : profile.projects && profile.projects[0] ? (
@@ -657,7 +657,7 @@ const Hire = () => {
                 ) : null}
               </div>
 
-              <div className="pt-2 border-t border-white/5 text-center text-xs text-gray-400 group-hover:text-cyan-400 transition-colors flex items-center justify-center gap-1 font-medium">
+              <div className="pt-2 border-t border-white/5 text-center text-xs text-gray-400 group-hover:text-[#e7dfd3] transition-colors flex items-center justify-center gap-1 font-medium">
                 <Eye size={13} /> View 3D Profile Card
               </div>
             </motion.div>
@@ -666,7 +666,7 @@ const Hire = () => {
 
         {filteredProfiles.length === 0 && (
           <div className="text-center py-20 glass-panel rounded-3xl border border-white/15 shadow-xl">
-            <Users size={48} className="mx-auto mb-4 text-amber-400" />
+            <Users size={48} className="mx-auto mb-4 text-[#e7dfd3]" />
             <h3 className="text-2xl font-extrabold text-white mb-2">No profiles match your filters</h3>
             <p className="text-gray-400 text-sm">Try resetting domain, country, or city filters</p>
           </div>

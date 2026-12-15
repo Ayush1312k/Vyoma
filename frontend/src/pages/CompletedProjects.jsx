@@ -145,20 +145,20 @@ const CompletedProjects = () => {
   };
 
   const gradients = [
-    'from-green-400 to-emerald-600',
-    'from-blue-400 to-cyan-600',
-    'from-purple-400 to-pink-600',
-    'from-amber-400 to-orange-600',
-    'from-rose-400 to-red-600',
+    'from-[#e7dfd3] to-[#9b9286]',
+    'from-[#d6d0c7] to-[#7c766e]',
+    'from-[#f5f2ec] to-[#b5aca0]',
+    'from-[#dfd6c7] to-[#8b8276]',
+    'from-[#c7c2ba] to-[#68635d]',
     'from-teal-400 to-green-600',
   ];
 
   return (
     <div className="min-h-screen bg-transparent py-8 sm:py-12 px-4 sm:px-6 lg:px-8 text-white relative overflow-hidden font-sans">
       {/* Ambient background glows */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-green-500/[0.03] rounded-full blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-emerald-500/[0.02] rounded-full blur-[100px] pointer-events-none"></div>
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-cyan-500/[0.02] rounded-full blur-[100px] pointer-events-none"></div>
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#e7dfd3]/[0.04] rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#e7dfd3]/[0.04] rounded-full blur-[100px] pointer-events-none"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#e7dfd3]/[0.04] rounded-full blur-[100px] pointer-events-none"></div>
 
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div 
@@ -166,11 +166,11 @@ const CompletedProjects = () => {
           animate={{ opacity: 1, y: 0 }}
           className="mb-10 sm:mb-16 text-center"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-bold uppercase tracking-widest mb-4 sm:mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e7dfd3]/10 border border-[#e7dfd3]/25 text-[#e7dfd3] text-xs font-bold uppercase tracking-widest mb-4 sm:mb-6">
             <CheckCircle size={14} /> Completed Ecosystem
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-4 sm:mb-6">
-            Hall of Fame<span className="text-green-500">.</span>
+            Hall of Fame<span className="text-[#e7dfd3]">.</span>
           </h1>
           <p className="text-white text-base sm:text-lg md:text-xl max-w-2xl mx-auto font-medium opacity-95">
             Showcasing the most impactful projects built, deployed, and finalized with full team credits.
@@ -203,11 +203,11 @@ const CompletedProjects = () => {
 
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-green-500"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#e7dfd3]/25"></div>
           </div>
         ) : projects.length === 0 ? (
           <div className="text-center py-20 glass-panel rounded-3xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-            <Code2 size={56} className="mx-auto mb-6 text-green-400" />
+            <Code2 size={56} className="mx-auto mb-6 text-[#e7dfd3]" />
             <h3 className="text-3xl md:text-4xl font-extrabold text-white mb-3 tracking-tight">No projects completed yet</h3>
             <p className="text-white text-lg md:text-xl font-medium mt-3 mb-8 max-w-xl mx-auto leading-relaxed opacity-95">Be the first to build something amazing and showcase it to the Vyoma community!</p>
             <Link to="/projects" className="glass-btn px-8 py-3.5 text-white font-bold inline-flex items-center gap-2 hover:scale-105 transition-transform shadow-lg">
@@ -234,11 +234,11 @@ const CompletedProjects = () => {
                     <div className="flex justify-between items-start mb-6 relative z-10">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-2 flex-wrap">
-                          <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-green-400 transition-colors uppercase tracking-tight truncate">
+                          <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#e7dfd3] transition-colors uppercase tracking-tight truncate">
                             {project.title}
                           </h2>
                           {project.isDemo && (
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-widest">
+                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 uppercase tracking-widest">
                               demo
                             </span>
                           )}
@@ -250,7 +250,7 @@ const CompletedProjects = () => {
                           <p className="text-xs text-gray-400 mt-1 flex items-center gap-1.5">
                             <span>by {project.creatorName}</span>
                             {project.isDemo && (
-                              <span className="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase">demo</span>
+                              <span className="text-[9px] font-bold px-1 py-0.2 rounded bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 uppercase">demo</span>
                             )}
                           </p>
                         )}
@@ -262,7 +262,7 @@ const CompletedProjects = () => {
                           </a>
                         )}
                         {project.live && (
-                          <a href={project.live} target="_blank" rel="noopener noreferrer" className="p-2.5 bg-green-500/10 rounded-xl hover:bg-green-500/20 border border-green-500/20 transition-all text-green-400 hover:scale-105" title="Live Demo" onClick={(e) => e.stopPropagation()}>
+                          <a href={project.live} target="_blank" rel="noopener noreferrer" className="p-2.5 bg-[#e7dfd3]/10 rounded-xl hover:bg-[#e7dfd3]/15 border border-[#e7dfd3]/25 transition-all text-[#e7dfd3] hover:scale-105" title="Live Demo" onClick={(e) => e.stopPropagation()}>
                             <Globe size={18} />
                           </a>
                         )}
@@ -284,7 +284,7 @@ const CompletedProjects = () => {
                         <div className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-widest">
                           <Users size={14} /> Contributors & Credits
                         </div>
-                        <span className="text-[10px] px-2 py-1 rounded-full bg-green-500/10 text-green-400 border border-green-500/20">
+                        <span className="text-[10px] px-2 py-1 rounded-full bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25">
                           {project.contributors?.length || 0} members
                         </span>
                       </div>
@@ -304,7 +304,7 @@ const CompletedProjects = () => {
                                 <div className="text-xs font-semibold text-gray-200 flex items-center gap-1">
                                   <span>{c.name}</span>
                                   {c.isDemo && (
-                                    <span className="text-[9px] font-semibold px-1 py-0.2 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-tighter">
+                                    <span className="text-[9px] font-semibold px-1 py-0.2 rounded bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 uppercase tracking-tighter">
                                       demo
                                     </span>
                                   )}
@@ -346,10 +346,10 @@ const CompletedProjects = () => {
               initial={{ opacity: 0 }} 
               animate={{ opacity: 1 }} 
               exit={{ opacity: 0 }} 
-              className="absolute inset-0 bg-[#070a12]/85" 
+              className="absolute inset-0 bg-black/75 backdrop-blur-md" 
               onClick={() => setSelectedProject(null)} 
             />
-            <div className="absolute w-[450px] h-[450px] rounded-full blur-[140px] pointer-events-none opacity-35 bg-cyan-500/25" />
+            <div className="absolute w-[450px] h-[450px] rounded-full blur-[140px] pointer-events-none opacity-35 bg-[#e7dfd3]/15" />
             <motion.div 
               initial={{ opacity: 0, scale: 0.9, y: 30 }} 
               animate={{ opacity: 1, scale: 1, y: 0 }} 
@@ -363,16 +363,16 @@ const CompletedProjects = () => {
               </button>
 
               {/* Header gradient */}
-              <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-green-400 via-cyan-400 to-blue-500 rounded-t-2xl sm:rounded-t-3xl"></div>
+              <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#e7dfd3]/60 via-white/30 to-[#c7c2ba]/60 rounded-t-2xl sm:rounded-t-3xl"></div>
               
               {/* Project Title */}
               <div className="mb-6 sm:mb-8">
                 <div className="flex items-center gap-2 mb-3 flex-wrap">
-                  <span className="px-3 py-1 rounded-full bg-green-500/10 text-green-400 border border-green-500/20 text-[10px] font-bold uppercase tracking-widest">
+                  <span className="px-3 py-1 rounded-full bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 text-[10px] font-bold uppercase tracking-widest">
                     <CheckCircle size={10} className="inline mr-1" /> Completed Project
                   </span>
                   {selectedProject.isDemo && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-bold uppercase tracking-widest">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 text-[10px] font-bold uppercase tracking-widest">
                       demo project
                     </span>
                   )}
@@ -386,7 +386,7 @@ const CompletedProjects = () => {
                   {selectedProject.creatorName && (
                     <span className="flex items-center gap-1">
                       by <strong className="text-gray-200">{selectedProject.creatorName}</strong>
-                      {selectedProject.isDemo && <span className="text-[9px] px-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded uppercase">demo</span>}
+                      {selectedProject.isDemo && <span className="text-[9px] px-1 bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 rounded uppercase">demo</span>}
                     </span>
                   )}
                 </div>
@@ -401,7 +401,7 @@ const CompletedProjects = () => {
                     </a>
                   )}
                   {selectedProject.live && (
-                    <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-green-500/10 rounded-xl border border-green-500/20 hover:bg-green-500/20 transition-all text-green-400 text-xs sm:text-sm font-medium">
+                    <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-[#e7dfd3]/10 rounded-xl border border-[#e7dfd3]/25 hover:bg-[#e7dfd3]/15 transition-all text-[#e7dfd3] text-xs sm:text-sm font-medium">
                       <Globe size={16} /> Live Demo <ExternalLink size={13} className="text-green-600" />
                     </a>
                   )}
@@ -425,7 +425,7 @@ const CompletedProjects = () => {
               {/* Contributors Credits List */}
               <div className="pt-6 border-t border-white/10">
                 <h3 className="text-xs font-bold text-gray-300 uppercase tracking-widest mb-4 flex items-center gap-2">
-                  <Award size={14} className="text-amber-400" /> Team Credits & Contributors ({selectedProject.contributors?.length || 0})
+                  <Award size={14} className="text-[#e7dfd3]" /> Team Credits & Contributors ({selectedProject.contributors?.length || 0})
                 </h3>
                 <div className="space-y-3">
                   {selectedProject.contributors && selectedProject.contributors.length > 0 ? (
@@ -443,7 +443,7 @@ const CompletedProjects = () => {
                             <div className="text-sm font-semibold text-white flex items-center gap-2">
                               <span className="truncate">{c.name}</span>
                               {c.isDemo && (
-                                <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-widest shrink-0">
+                                <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 uppercase tracking-widest shrink-0">
                                   demo
                                 </span>
                               )}
@@ -451,7 +451,7 @@ const CompletedProjects = () => {
                             <div className="text-xs text-gray-400 truncate">{c.role}</div>
                           </div>
                         </div>
-                        <span className="text-[10px] px-2.5 py-1 rounded-full border border-green-500/20 bg-green-500/10 text-green-400 self-start sm:self-center shrink-0 font-medium">
+                        <span className="text-[10px] px-2.5 py-1 rounded-full border border-[#e7dfd3]/25 bg-[#e7dfd3]/10 text-[#e7dfd3] self-start sm:self-center shrink-0 font-medium">
                           ✓ Verified Credit
                         </span>
                       </div>

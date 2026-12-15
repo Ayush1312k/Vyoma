@@ -57,14 +57,14 @@ const CreateProject = () => {
 
   return (
     <div className="min-h-[calc(100vh-80px)] bg-transparent py-8 sm:py-12 px-4 relative overflow-hidden font-sans">
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-cyan-500/[0.02] rounded-full blur-[100px] pointer-events-none"></div>
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#e7dfd3]/[0.04] rounded-full blur-[100px] pointer-events-none"></div>
       <div className="max-w-2xl mx-auto relative z-10">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-8 sm:mb-10 text-center"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-widest mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e7dfd3]/10 border border-[#e7dfd3]/25 text-[#e7dfd3] text-xs font-bold uppercase tracking-widest mb-4">
             <Sparkles size={13} /> Real-Time Collaboration
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3">
@@ -78,7 +78,7 @@ const CreateProject = () => {
         <div className="glass-panel rounded-2xl sm:rounded-[2rem] p-5 sm:p-8 md:p-10 border border-white/10 shadow-2xl">
           <div className="flex gap-2 mb-8">
             {[1, 2, 3, 4].map(i => (
-              <div key={i} className={`h-1 flex-1 rounded-full ${step >= i ? 'bg-cyan-400' : 'bg-white/10'} transition-colors duration-500`}></div>
+              <div key={i} className={`h-1 flex-1 rounded-full ${step >= i ? 'bg-[#e7dfd3]' : 'bg-white/10'} transition-colors duration-500`}></div>
             ))}
           </div>
 
@@ -86,7 +86,7 @@ const CreateProject = () => {
             <div className="space-y-5">
               <div className="group">
                 <label className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-                  <Box size={14} className="text-cyan-400" /> Project Title
+                  <Box size={14} className="text-[#e7dfd3]" /> Project Title
                 </label>
                 <input 
                   type="text" 
@@ -94,45 +94,45 @@ const CreateProject = () => {
                   value={title}
                   onChange={(e) => { setTitle(e.target.value); if (e.target.value) setStep(Math.max(step, 2)); }}
                   placeholder="e.g. Distributed Key-Value Store" 
-                  className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-base sm:text-lg text-white placeholder-gray-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
+                  className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-base sm:text-lg text-white placeholder-gray-600 focus:outline-none focus:border-[#e7dfd3]/25 transition-colors"
                 />
               </div>
 
               <div className="group">
                 <label className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-                  <Code2 size={14} className="text-cyan-400" /> Core Technologies (comma separated)
+                  <Code2 size={14} className="text-[#e7dfd3]" /> Core Technologies (comma separated)
                 </label>
                 <input 
                   type="text" 
                   value={stack}
                   onChange={(e) => { setStack(e.target.value); if (e.target.value) setStep(Math.max(step, 3)); }}
                   placeholder="e.g. React, Node.js, WebSockets, Docker" 
-                  className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
+                  className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-[#e7dfd3]/25 transition-colors"
                 />
               </div>
 
               <div className="group">
                 <label className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-                  <Users2 size={14} className="text-cyan-400" /> Collaborator Roles
+                  <Users2 size={14} className="text-[#e7dfd3]" /> Collaborator Roles
                 </label>
                 <input 
                   type="text" 
                   value={roles}
                   onChange={(e) => { setRoles(e.target.value); if (e.target.value) setStep(Math.max(step, 4)); }}
                   placeholder="e.g. Frontend Engineer, Backend Architect, Designer" 
-                  className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
+                  className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-[#e7dfd3]/25 transition-colors"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div>
                   <label className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-                    <Users2 size={14} className="text-cyan-400" /> Room Capacity (Max 4)
+                    <Users2 size={14} className="text-[#e7dfd3]" /> Room Capacity (Max 4)
                   </label>
                   <select 
                     value={teamSize}
                     onChange={(e) => setTeamSize(e.target.value)}
-                    className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500/50 transition-colors cursor-pointer"
+                    className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#e7dfd3]/25 transition-colors cursor-pointer"
                   >
                     <option className="bg-[#111]">2 Developers</option>
                     <option className="bg-[#111]">3 Developers</option>
@@ -141,12 +141,12 @@ const CreateProject = () => {
                 </div>
                 <div>
                   <label className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-                    <Clock size={14} className="text-cyan-400" /> Expected Duration
+                    <Clock size={14} className="text-[#e7dfd3]" /> Expected Duration
                   </label>
                   <select 
                     value={duration}
                     onChange={(e) => setDuration(e.target.value)}
-                    className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500/50 transition-colors cursor-pointer"
+                    className="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#e7dfd3]/25 transition-colors cursor-pointer"
                   >
                     <option className="bg-[#111]">A few hours (Hackathon)</option>
                     <option className="bg-[#111]">A few days</option>

@@ -125,12 +125,12 @@ const Navbar = () => {
   };
 
   const navItems = [
-    { to: '/', label: 'Home', icon: HomeIcon, iconColor: 'text-zinc-300' },
-    { to: '/projects', label: 'Live Rooms', icon: Code2, iconColor: 'text-sky-400' },
-    { to: '/hall-of-fame', label: 'Hall of Fame', icon: Award, iconColor: 'text-amber-400' },
-    { to: '/marketplace', label: 'Marketplace', icon: ShoppingBag, iconColor: 'text-emerald-400' },
-    { to: '/create', label: 'Workspace', icon: Code2, iconColor: 'text-purple-400' },
-    { to: '/chat', label: 'Messages', icon: MessageSquare, iconColor: 'text-emerald-400' },
+    { to: '/', label: 'Home', icon: HomeIcon },
+    { to: '/projects', label: 'Live Rooms', icon: Code2 },
+    { to: '/hall-of-fame', label: 'Hall of Fame', icon: Award },
+    { to: '/marketplace', label: 'Marketplace', icon: ShoppingBag },
+    { to: '/create', label: 'Workspace', icon: Code2 },
+    { to: '/chat', label: 'Messages', icon: MessageSquare },
   ];
 
   const unreadCount = notifications.filter((n) => !n.read).length;
@@ -172,32 +172,32 @@ const Navbar = () => {
           animate={{
             width: isExpanded ? expandedWidth : COLLAPSED_WIDTH,
             height: isExpanded ? expandedHeight : COLLAPSED_HEIGHT,
-            borderRadius: isExpanded ? 22 : 8,
-            backgroundColor: isExpanded ? 'rgba(0, 0, 0, 0.45)' : 'rgba(0, 0, 0, 0)',
-            borderColor: isExpanded ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 0)',
+            borderRadius: isExpanded ? 24 : 8,
+            backgroundColor: isExpanded ? 'rgba(10, 10, 10, 0.58)' : 'rgba(0, 0, 0, 0)',
+            borderColor: isExpanded ? 'rgba(245, 242, 236, 0.16)' : 'rgba(255, 255, 255, 0)',
           }}
           transition={MORPH_TRANSITION}
           style={{
             borderWidth: 1,
             borderStyle: 'solid',
-            backdropFilter: isExpanded ? 'blur(20px)' : 'none',
-            WebkitBackdropFilter: isExpanded ? 'blur(20px)' : 'none',
-            boxShadow: isExpanded ? '0 20px 50px rgba(0, 0, 0, 0.45)' : 'none',
+            backdropFilter: isExpanded ? 'blur(24px)' : 'none',
+            WebkitBackdropFilter: isExpanded ? 'blur(24px)' : 'none',
+            boxShadow: isExpanded ? '0 24px 60px rgba(0, 0, 0, 0.5)' : 'none',
           }}
           className="absolute top-0 right-0 z-50 overflow-hidden"
         >
           {/* Top Trigger Row (pinned top-right, never shifts) */}
           <div
             className={`h-9 flex items-center justify-between transition-colors duration-200 ${
-              isExpanded ? 'px-4 h-11 border-b border-white/10' : 'px-0'
+              isExpanded ? 'px-5 h-11 border-b border-white/10' : 'px-0'
             }`}
           >
             <span
-              className={`text-xs font-semibold uppercase tracking-wider text-zinc-300 transition-opacity duration-200 ${
+              className={`text-[11px] font-mono uppercase tracking-widest text-[#dfd6c7] transition-opacity duration-200 ${
                 isExpanded ? 'opacity-100' : 'opacity-0 pointer-events-none w-0 overflow-hidden'
               }`}
             >
-              {activePanel === 'notifications' ? 'Notifications' : 'Menu'}
+              {activePanel === 'notifications' ? 'Notifications' : 'Navigation'}
             </span>
 
             <button
@@ -206,14 +206,14 @@ const Navbar = () => {
               aria-expanded={isExpanded}
               className={`ml-auto inline-flex items-center justify-end gap-1.5 text-sm font-medium tracking-wide transition-colors cursor-pointer ${
                 isExpanded
-                  ? 'text-xs text-zinc-200 hover:text-white py-1 px-1'
+                  ? 'text-xs text-[#e7dfd3] hover:text-white py-1 px-1'
                   : 'h-9 px-1 text-white hover:text-white/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]'
               }`}
             >
               <span>{isExpanded ? 'Close' : 'Menu'}</span>
               {isExpanded && <X size={13} />}
               {!isExpanded && unreadCount > 0 && (
-                <span className="w-1.5 h-1.5 bg-sky-400 rounded-full animate-pulse" />
+                <span className="w-1.5 h-1.5 bg-[#e7dfd3] rounded-full animate-pulse" />
               )}
             </button>
           </div>
@@ -232,10 +232,10 @@ const Navbar = () => {
                 className="overflow-y-auto max-h-[calc(78vh-44px)]"
               >
                 {activePanel === 'menu' ? (
-                  <div className="p-4 space-y-3">
-                    {/* Profile & Quick Actions */}
-                    <div className="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-white/[0.06] border border-white/10">
-                      <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="p-4 sm:p-5 space-y-3.5">
+                    {/* Profile & Alerts Row */}
+                    <div className="flex items-center justify-between gap-2.5 pb-3 border-b border-white/10">
+                      <div className="flex items-center gap-3 min-w-0">
                         <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/15 shrink-0">
                           <img
                             src={user?.profile_photo || '/ayush_profile.jpg'}
@@ -244,10 +244,10 @@ const Navbar = () => {
                           />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs font-semibold text-white truncate">
+                          <p className="text-xs font-semibold text-[#faf8f5] truncate">
                             {user?.name || 'Ayush Kumar'}
                           </p>
-                          <p className="text-[11px] text-zinc-300 truncate">
+                          <p className="text-[11px] text-[#c7c2ba] truncate">
                             {user?.email || 'kumarayush1312@gmail.com'}
                           </p>
                         </div>
@@ -255,12 +255,12 @@ const Navbar = () => {
 
                       <button
                         onClick={openNotifications}
-                        className="relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium text-zinc-100 bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 transition-colors shrink-0 cursor-pointer"
+                        className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium text-[#e7dfd3] bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 transition-colors shrink-0 cursor-pointer"
                       >
-                        <Bell size={12} className="text-zinc-200" />
+                        <Bell size={12} className="text-[#dfd6c7]" />
                         <span>Alerts</span>
                         {unreadCount > 0 && (
-                          <span className="px-1.5 rounded-full bg-sky-500 text-black text-[10px] font-bold">
+                          <span className="px-1.5 rounded-full bg-[#e7dfd3] text-black text-[10px] font-bold">
                             {unreadCount}
                           </span>
                         )}
@@ -273,19 +273,13 @@ const Navbar = () => {
                         toggleViewMode();
                         setActivePanel(null);
                       }}
-                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-colors cursor-pointer"
+                      className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#f5f2ec] bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition-colors cursor-pointer"
                     >
                       <span className="flex items-center gap-2">
-                        <ArrowLeftRight size={13} className="text-zinc-300" />
+                        <ArrowLeftRight size={13} className="text-[#dfd6c7]" />
                         Switch to {isEmployer ? 'Developer' : 'Employer'} View
                       </span>
-                      <span
-                        className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${
-                          isEmployer
-                            ? 'bg-amber-500/15 text-amber-200 border-amber-400/30'
-                            : 'bg-sky-500/15 text-sky-200 border-sky-400/30'
-                        }`}
-                      >
+                      <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#e7dfd3]/12 text-[#e7dfd3] border border-[#e7dfd3]/25">
                         {isEmployer ? 'Employer' : 'Developer'}
                       </span>
                     </button>
@@ -300,13 +294,13 @@ const Navbar = () => {
                             key={item.to}
                             to={item.to}
                             onClick={() => setActivePanel(null)}
-                            className={`flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-medium border transition-colors ${
+                            className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium border transition-colors ${
                               isActive
-                                ? 'bg-white text-black border-white font-semibold'
-                                : 'bg-white/[0.06] text-zinc-100 hover:text-white hover:bg-white/[0.12] border-white/10'
+                                ? 'bg-[#f5f2ec] text-black border-[#f5f2ec] font-semibold'
+                                : 'bg-white/[0.03] text-[#e7e2da] hover:text-white hover:bg-white/[0.08] border-white/[0.08]'
                             }`}
                           >
-                            <Icon size={14} className={isActive ? 'text-black' : item.iconColor} />
+                            <Icon size={14} className={isActive ? 'text-black' : 'text-[#dfd6c7]'} />
                             {item.label}
                           </Link>
                         );
@@ -314,21 +308,21 @@ const Navbar = () => {
                       <Link
                         to="/hire"
                         onClick={() => setActivePanel(null)}
-                        className={`flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-medium border transition-colors ${
+                        className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium border transition-colors ${
                           location.pathname === '/hire'
-                            ? 'bg-white text-black border-white font-semibold'
-                            : 'bg-white/[0.06] text-zinc-100 hover:text-white hover:bg-white/[0.12] border-white/10'
+                            ? 'bg-[#f5f2ec] text-black border-[#f5f2ec] font-semibold'
+                            : 'bg-white/[0.03] text-[#e7e2da] hover:text-white hover:bg-white/[0.08] border-white/[0.08]'
                         }`}
                       >
                         {isEmployer ? (
                           <Briefcase
                             size={14}
-                            className={location.pathname === '/hire' ? 'text-black' : 'text-amber-400'}
+                            className={location.pathname === '/hire' ? 'text-black' : 'text-[#dfd6c7]'}
                           />
                         ) : (
                           <Users
                             size={14}
-                            className={location.pathname === '/hire' ? 'text-black' : 'text-amber-400'}
+                            className={location.pathname === '/hire' ? 'text-black' : 'text-[#dfd6c7]'}
                           />
                         )}
                         {isEmployer ? 'Hire Talent' : 'Talent Network'}
@@ -336,10 +330,10 @@ const Navbar = () => {
                       <Link
                         to="/profile"
                         onClick={() => setActivePanel(null)}
-                        className={`flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-medium border transition-colors ${
+                        className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium border transition-colors ${
                           location.pathname === '/profile' && !location.search.includes('settings=true')
-                            ? 'bg-white text-black border-white font-semibold'
-                            : 'bg-white/[0.06] text-zinc-100 hover:text-white hover:bg-white/[0.12] border-white/10'
+                            ? 'bg-[#f5f2ec] text-black border-[#f5f2ec] font-semibold'
+                            : 'bg-white/[0.03] text-[#e7e2da] hover:text-white hover:bg-white/[0.08] border-white/[0.08]'
                         }`}
                       >
                         <User
@@ -347,7 +341,7 @@ const Navbar = () => {
                           className={
                             location.pathname === '/profile' && !location.search.includes('settings=true')
                               ? 'text-black'
-                              : 'text-sky-400'
+                              : 'text-[#dfd6c7]'
                           }
                         />
                         My Profile
@@ -355,27 +349,27 @@ const Navbar = () => {
                       <Link
                         to="/profile?settings=true"
                         onClick={() => setActivePanel(null)}
-                        className="col-span-2 flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-medium bg-white/[0.06] text-zinc-100 hover:text-white hover:bg-white/[0.12] border border-white/10 transition-colors"
+                        className="col-span-2 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-white/[0.03] text-[#e7e2da] hover:text-white hover:bg-white/[0.08] border border-white/[0.08] transition-colors"
                       >
-                        <Settings size={14} className="text-zinc-300" />
+                        <Settings size={14} className="text-[#dfd6c7]" />
                         Settings
                       </Link>
                     </div>
                   </div>
                 ) : (
-                  <div className="p-4 max-h-[65vh] overflow-y-auto">
+                  <div className="p-4 sm:p-5">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs font-medium text-zinc-300">Recent Alerts</span>
+                      <span className="text-xs font-medium text-[#c7c2ba]">Recent Alerts</span>
                       <button
                         onClick={() => setActivePanel('menu')}
-                        className="text-xs text-zinc-200 hover:text-white cursor-pointer"
+                        className="text-xs text-[#e7dfd3] hover:text-white cursor-pointer"
                       >
                         Back to Menu
                       </button>
                     </div>
                     <div className="space-y-2">
                       {notifications.length === 0 ? (
-                        <div className="text-center py-6 text-xs text-zinc-300 border border-white/10 rounded-2xl bg-white/[0.06]">
+                        <div className="text-center py-6 text-xs text-[#d6d0c7] border border-white/10 rounded-2xl bg-white/[0.04]">
                           Welcome to Vyoma! You are logged in as Ayush Kumar.
                         </div>
                       ) : (
@@ -384,12 +378,12 @@ const Navbar = () => {
                             key={n.id}
                             className={`p-3 rounded-2xl border ${
                               !n.read
-                                ? 'bg-sky-500/15 border-sky-400/25'
-                                : 'bg-white/[0.06] border-white/10'
+                                ? 'bg-[#e7dfd3]/12 border-[#e7dfd3]/25'
+                                : 'bg-white/[0.04] border-white/10'
                             }`}
                           >
-                            <p className="text-xs text-zinc-100">{n.message}</p>
-                            <span className="text-[10px] text-zinc-400 mt-1 block">
+                            <p className="text-xs text-[#faf8f5]">{n.message}</p>
+                            <span className="text-[10px] text-[#c7c2ba] mt-1 block">
                               {new Date(n.createdAt).toLocaleDateString()}
                             </span>
                           </div>

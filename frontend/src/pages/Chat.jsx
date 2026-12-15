@@ -204,11 +204,11 @@ const Chat = () => {
 
   return (
     <div className="h-[calc(100vh-64px)] sm:h-[calc(100vh-80px)] flex bg-transparent text-white overflow-hidden relative font-sans">
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/[0.03] rounded-full blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-500/[0.02] rounded-full blur-[100px] pointer-events-none"></div>
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#e7dfd3]/[0.04] rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#e7dfd3]/[0.04] rounded-full blur-[100px] pointer-events-none"></div>
 
       {/* Left Sidebar — Contact List */}
-      <div className={`w-full md:w-80 lg:w-96 border-r border-white/10 flex flex-col bg-[#0b0f19] shadow-xl shrink-0 relative z-10 ${activeChat ? 'hidden md:flex' : 'flex'}`}>
+      <div className={`w-full md:w-80 lg:w-96 border-r border-white/10 flex flex-col bg-black/40 backdrop-blur-xl shadow-xl shrink-0 relative z-10 ${activeChat ? 'hidden md:flex' : 'flex'}`}>
         
         {/* Header */}
         <div className="p-4 border-b border-white/10 flex items-center justify-between shrink-0">
@@ -221,7 +221,7 @@ const Chat = () => {
             className="p-2 bg-white/5 hover:bg-white/10 rounded-xl border border-white/10 transition-colors"
             title="New Chat"
           >
-            <Plus size={18} className="text-cyan-400" />
+            <Plus size={18} className="text-[#e7dfd3]" />
           </button>
         </div>
 
@@ -234,7 +234,7 @@ const Chat = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search conversations..."
-              className="w-full bg-[#111] border border-white/10 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/40"
+              className="w-full bg-[#111] border border-white/10 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#e7dfd3]/25"
             />
           </div>
         </div>
@@ -255,7 +255,7 @@ const Chat = () => {
               {contact.avatar ? (
                 <img src={contact.avatar} alt={contact.name} className="w-12 h-12 rounded-full object-cover border border-white/20 shrink-0 shadow-md" />
               ) : (
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-sm font-bold text-white shrink-0 shadow-md">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#e7dfd3]/60 to-[#9b9286]/60 flex items-center justify-center text-sm font-bold text-white shrink-0 shadow-md">
                   {contact.initials || 'U'}
                 </div>
               )}
@@ -265,7 +265,7 @@ const Chat = () => {
                   <div className="flex items-center gap-1.5 truncate">
                     <span className="text-sm font-semibold truncate text-white">{contact.name}</span>
                     {contact.isDemo && (
-                      <span className="text-[8px] font-bold px-1 py-0.2 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-widest shrink-0">
+                      <span className="text-[8px] font-bold px-1 py-0.2 rounded bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 uppercase tracking-widest shrink-0">
                         demo
                       </span>
                     )}
@@ -275,7 +275,7 @@ const Chat = () => {
                 <div className="flex justify-between items-center">
                   <span className="text-xs text-gray-400 truncate">{contact.lastMessage}</span>
                   {contact.unread > 0 && (
-                    <span className="bg-cyan-500 text-black text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center shrink-0">
+                    <span className="bg-[#e7dfd3] text-black text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center shrink-0">
                       {contact.unread}
                     </span>
                   )}
@@ -291,7 +291,7 @@ const Chat = () => {
         {activeChatContact ? (
           <>
             {/* Chat Header */}
-            <div className="p-4 border-b border-white/10 flex items-center justify-between bg-[#0d121e] shadow-md shrink-0">
+            <div className="p-4 border-b border-white/10 flex items-center justify-between bg-black/45 backdrop-blur-xl shadow-md shrink-0">
               <div className="flex items-center gap-3 min-w-0">
                 <button onClick={() => setActiveChat(null)} className="md:hidden p-1.5 hover:bg-white/10 rounded-full mr-1">
                   <ArrowLeft size={18} />
@@ -299,7 +299,7 @@ const Chat = () => {
                 {activeChatContact.avatar ? (
                   <img src={activeChatContact.avatar} alt={activeChatContact.name} className="w-10 h-10 rounded-full object-cover border border-white/20 shrink-0" />
                 ) : (
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-sm font-bold shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#e7dfd3]/60 to-[#9b9286]/60 flex items-center justify-center text-sm font-bold shrink-0">
                     {activeChatContact.initials || 'U'}
                   </div>
                 )}
@@ -307,7 +307,7 @@ const Chat = () => {
                   <div className="flex items-center gap-1.5">
                     <h2 className="text-sm font-semibold text-white truncate">{activeChatContact.name}</h2>
                     {activeChatContact.isDemo && (
-                      <span className="text-[8px] font-bold px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-widest">
+                      <span className="text-[8px] font-bold px-1.5 py-0.2 rounded bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 uppercase tracking-widest">
                         demo
                       </span>
                     )}
@@ -323,7 +323,7 @@ const Chat = () => {
                 <div key={msg.id} className={`flex flex-col ${msg.isMe ? 'items-end' : 'items-start'}`}>
                   <div className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl max-w-[85%] sm:max-w-[75%] text-xs leading-relaxed ${
                     msg.isMe 
-                      ? 'bg-cyan-600 text-white rounded-br-none shadow-[0_0_15px_rgba(6,182,212,0.2)]' 
+                      ? 'bg-[#e7dfd3] text-white rounded-br-none shadow-[0_0_15px_rgba(6,182,212,0.2)]' 
                       : 'bg-white/10 text-gray-100 rounded-bl-none border border-white/10'
                   }`}>
                     {msg.text}
@@ -335,17 +335,17 @@ const Chat = () => {
             </div>
 
             {/* Message Input Form */}
-            <form onSubmit={handleSendMessage} className="p-3 border-t border-white/10 bg-[#0d121e] flex items-center gap-2">
+            <form onSubmit={handleSendMessage} className="p-3 border-t border-white/10 bg-black/45 backdrop-blur-xl flex items-center gap-2">
               <input
                 type="text"
                 value={msgInput}
                 onChange={(e) => setMsgInput(e.target.value)}
                 placeholder={`Message ${activeChatContact.name}...`}
-                className="flex-1 bg-[#111] border border-white/10 rounded-full px-4 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/40"
+                className="flex-1 bg-[#111] border border-white/10 rounded-full px-4 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#e7dfd3]/25"
               />
               <button
                 type="submit"
-                className="w-9 h-9 bg-cyan-400 text-black hover:bg-cyan-300 rounded-full flex items-center justify-center shrink-0 transition-colors shadow-lg"
+                className="w-9 h-9 bg-[#e7dfd3] text-black hover:bg-white rounded-full flex items-center justify-center shrink-0 transition-colors shadow-lg"
               >
                 <Send size={14} />
               </button>
@@ -381,14 +381,14 @@ const Chat = () => {
                     {u.avatar ? (
                       <img src={u.avatar} alt={u.name} className="w-10 h-10 rounded-full object-cover" />
                     ) : (
-                      <div className="w-10 h-10 rounded-full bg-cyan-600 flex items-center justify-center text-xs font-bold">
+                      <div className="w-10 h-10 rounded-full bg-[#e7dfd3] flex items-center justify-center text-xs font-bold">
                         {u.initials}
                       </div>
                     )}
                     <div className="flex-1 min-w-0">
                       <div className="text-xs font-semibold text-white truncate flex items-center gap-1.5">
                         <span>{u.name}</span>
-                        {u.isDemo && <span className="text-[8px] px-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded uppercase">demo</span>}
+                        {u.isDemo && <span className="text-[8px] px-1 bg-[#e7dfd3]/10 text-[#e7dfd3] border border-[#e7dfd3]/25 rounded uppercase">demo</span>}
                       </div>
                       <div className="text-[10px] text-gray-400 truncate">{u.role}</div>
                     </div>
