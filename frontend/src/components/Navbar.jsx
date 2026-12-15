@@ -19,21 +19,26 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { API_URL } from '../config';
 
-const MORPH_SPRING = {
-  type: 'spring',
-  stiffness: 420,
-  damping: 34,
-  mass: 0.85,
-};
+const MORPH_EASE = [0.22, 1, 0.36, 1];
+const COLLAPSED_WIDTH = 98;
 
 const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
   const [activePanel, setActivePanel] = useState(null); // null | 'menu' | 'notifications'
+  const [expandedWidth, setExpandedWidth] = useState(400);
   const location = useLocation();
   const { user, toggleViewMode } = useAuth();
   const isEmployer = user?.accountType === 'employer';
   const [notifications, setNotifications] = useState([]);
   const navRef = useRef(null);
+
+  useEffect(() => {
+    const updateWidth = () => {
+      setExpandedWidth(Math.min(400, window.innerWidth - 32));
+    };
+    updateWidth();
+    window.addEventListener('resize', updateWidth);
+    return () => window.removeEventListener('resize', updateWidth);
+  }, []);
 
   useEffect(() => {
     fetch(`${API_URL}/api/notifications`, {
@@ -55,12 +60,6 @@ const Navbar = () => {
       setNotifications(notifications.map((n) => ({ ...n, read: true })));
     }
   };
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -101,54 +100,58 @@ const Navbar = () => {
   const isExpanded = activePanel !== null;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none flex justify-center px-3 sm:px-6 pt-3">
+    <>
+      {/* Top-Left: Floating Brand Logo (no menu bar) */}
+      <Link
+        to="/"
+        onClick={() => setActivePanel(null)}
+        className="fixed top-4 left-4 sm:left-6 z-50 flex items-center gap-2 py-1.5 px-1 group whitespace-nowrap"
+      >
+        <span className="logo-dot-cyan" title="Live Ecosystem" />
+        <div className="w-6 h-6 flex items-center justify-center relative shrink-0">
+          <img
+            src="/logo-mark-cyan.png"
+            alt="Vyoma Logo"
+            className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(14,165,233,0.4)] group-hover:scale-105 transition-transform duration-300"
+          />
+        </div>
+        <span className="text-sm font-semibold tracking-tight text-white">Vyoma</span>
+      </Link>
+
+      {/* Top-Right: Morphing Menu Button -> Expanded Menu Panel */}
       <motion.nav
         ref={navRef}
-        layout
-        transition={MORPH_SPRING}
         aria-label="Main navigation"
-        className={`pointer-events-auto w-full max-w-[1080px] bg-[#0a0a0a]/95 backdrop-blur-md border transition-colors duration-200 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.85)] ${
-          isExpanded
-            ? 'rounded-[26px] border-white/20'
-            : scrolled
-              ? 'rounded-full border-white/20'
-              : 'rounded-full border-white/12'
+        initial={false}
+        animate={{
+          width: isExpanded ? expandedWidth : COLLAPSED_WIDTH,
+          borderRadius: isExpanded ? 22 : 20,
+        }}
+        transition={{ duration: 0.3, ease: MORPH_EASE }}
+        className={`fixed top-4 right-4 sm:right-6 z-50 bg-[#0a0a0a] border overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.85)] ${
+          isExpanded ? 'border-white/20' : 'border-white/15 hover:border-white/30'
         }`}
       >
-        {/* Top Clean Morph Bar: Logo on left, Menu toggle on right */}
-        <motion.div
-          layout="position"
-          transition={MORPH_SPRING}
-          className={`flex items-center justify-between ${
-            isExpanded ? 'px-4 sm:px-5 py-3 border-b border-white/10' : 'px-3 sm:px-4 py-1.5'
+        {/* Top Trigger Row (pinned top-right) */}
+        <div
+          className={`flex items-center ${
+            isExpanded ? 'justify-between px-4 py-2.5 border-b border-white/10' : 'justify-center'
           }`}
         >
-          {/* Left: Vyoma Brand Logo */}
-          <Link
-            to="/"
-            onClick={() => setActivePanel(null)}
-            className="flex items-center gap-2 pl-1 pr-2 py-1 group shrink-0 whitespace-nowrap"
-          >
-            <span className="logo-dot-cyan" title="Live Ecosystem" />
-            <div className="w-6 h-6 flex items-center justify-center relative shrink-0">
-              <img
-                src="/logo-mark-cyan.png"
-                alt="Vyoma Logo"
-                className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(14,165,233,0.4)] group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-            <span className="text-sm font-semibold tracking-tight text-white">Vyoma</span>
-          </Link>
+          {isExpanded && (
+            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              {activePanel === 'notifications' ? 'Notifications' : 'Menu'}
+            </span>
+          )}
 
-          {/* Right: Single Menu Toggle Button */}
           <button
             onClick={toggleMenu}
             aria-label={isExpanded ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isExpanded}
-            className={`relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+            className={`relative inline-flex items-center justify-center gap-2 text-xs font-medium transition-colors cursor-pointer ${
               isExpanded
-                ? 'bg-white text-black border-white'
-                : 'bg-[#111111] text-zinc-200 border-white/10 hover:border-white/25 hover:text-white'
+                ? 'px-2.5 py-1 rounded-full bg-white text-black'
+                : 'w-full h-9 px-3 text-zinc-200 hover:text-white'
             }`}
           >
             <span>{isExpanded ? 'Close' : 'Menu'}</span>
@@ -157,204 +160,191 @@ const Navbar = () => {
               <span className="w-1.5 h-1.5 bg-sky-400 rounded-full animate-pulse" />
             )}
           </button>
-        </motion.div>
+        </div>
 
-        {/* Morphed Expanded Body */}
-        <AnimatePresence mode="wait">
-          {activePanel === 'menu' && (
+        {/* Smoothly Expanding Morph Body */}
+        <AnimatePresence initial={false}>
+          {isExpanded && (
             <motion.div
-              key="panel-menu"
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18 }}
-              className="p-4 sm:p-5 max-h-[75vh] overflow-y-auto space-y-3"
+              key="morph-body"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.28, ease: MORPH_EASE }}
+              className="overflow-hidden"
             >
-              {/* Profile & Quick Actions Row */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-2xl bg-[#111111] border border-white/10">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/15 shrink-0">
-                    <img
-                      src={user?.profile_photo || '/ayush_profile.jpg'}
-                      alt="Profile"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white truncate">
-                      {user?.name || 'Ayush Kumar'}
-                    </p>
-                    <p className="text-xs text-zinc-400 truncate">
-                      {user?.email || 'kumarayush1312@gmail.com'}
-                    </p>
-                  </div>
-                </div>
+              {activePanel === 'menu' ? (
+                <div className="p-4 max-h-[75vh] overflow-y-auto space-y-3">
+                  {/* Profile & Quick Actions */}
+                  <div className="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-[#111111] border border-white/10">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/15 shrink-0">
+                        <img
+                          src={user?.profile_photo || '/ayush_profile.jpg'}
+                          alt="Profile"
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-white truncate">
+                          {user?.name || 'Ayush Kumar'}
+                        </p>
+                        <p className="text-[11px] text-zinc-400 truncate">
+                          {user?.email || 'kumarayush1312@gmail.com'}
+                        </p>
+                      </div>
+                    </div>
 
-                <div className="flex items-center gap-2 shrink-0">
-                  <span
-                    className={`text-[11px] font-medium px-2.5 py-1 rounded-full border ${
-                      isEmployer
-                        ? 'bg-amber-500/10 text-amber-300 border-amber-500/25'
-                        : 'bg-sky-500/10 text-sky-300 border-sky-500/25'
-                    }`}
-                  >
-                    {isEmployer ? 'Employer' : 'Developer'}
-                  </span>
+                    <button
+                      onClick={openNotifications}
+                      className="relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium text-zinc-200 bg-[#171717] hover:bg-[#1f1f1f] border border-white/10 transition-colors shrink-0 cursor-pointer"
+                    >
+                      <Bell size={12} className="text-zinc-300" />
+                      <span>Alerts</span>
+                      {unreadCount > 0 && (
+                        <span className="px-1.5 rounded-full bg-sky-500 text-black text-[10px] font-bold">
+                          {unreadCount}
+                        </span>
+                      )}
+                    </button>
+                  </div>
 
+                  {/* View Switcher */}
                   <button
-                    onClick={openNotifications}
-                    className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-zinc-200 bg-[#171717] hover:bg-[#1f1f1f] border border-white/10 transition-colors cursor-pointer"
+                    onClick={() => {
+                      toggleViewMode();
+                      setActivePanel(null);
+                    }}
+                    className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-white bg-[#111111] hover:bg-[#171717] border border-white/10 transition-colors cursor-pointer"
                   >
-                    <Bell size={13} className="text-zinc-300" />
-                    <span>Alerts</span>
-                    {unreadCount > 0 && (
-                      <span className="px-1.5 py-0.2 rounded-full bg-sky-500 text-black text-[10px] font-bold">
-                        {unreadCount}
-                      </span>
-                    )}
+                    <span className="flex items-center gap-2">
+                      <ArrowLeftRight size={13} className="text-zinc-400" />
+                      Switch to {isEmployer ? 'Developer' : 'Employer'} View
+                    </span>
+                    <span
+                      className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${
+                        isEmployer
+                          ? 'bg-amber-500/10 text-amber-300 border-amber-500/25'
+                          : 'bg-sky-500/10 text-sky-300 border-sky-500/25'
+                      }`}
+                    >
+                      {isEmployer ? 'Employer' : 'Developer'}
+                    </span>
                   </button>
-                </div>
-              </div>
 
-              {/* View Switcher */}
-              <button
-                onClick={() => {
-                  toggleViewMode();
-                  setActivePanel(null);
-                }}
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-medium text-white bg-[#111111] hover:bg-[#171717] border border-white/10 transition-colors cursor-pointer"
-              >
-                <span className="flex items-center gap-2.5">
-                  <ArrowLeftRight size={14} className="text-zinc-400" />
-                  Switch to {isEmployer ? 'Developer' : 'Employer'} View
-                </span>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-white/10 font-mono text-zinc-300">
-                  Switch
-                </span>
-              </button>
-
-              {/* Navigation Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {navItems.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = location.pathname === item.to;
-                  return (
+                  {/* Navigation Grid */}
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {navItems.map((item) => {
+                      const Icon = item.icon;
+                      const isActive = location.pathname === item.to;
+                      return (
+                        <Link
+                          key={item.to}
+                          to={item.to}
+                          onClick={() => setActivePanel(null)}
+                          className={`flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-medium border transition-colors ${
+                            isActive
+                              ? 'bg-white text-black border-white font-semibold'
+                              : 'bg-[#111111] text-zinc-200 hover:text-white hover:bg-[#171717] border-white/5'
+                          }`}
+                        >
+                          <Icon size={14} className={isActive ? 'text-black' : item.iconColor} />
+                          {item.label}
+                        </Link>
+                      );
+                    })}
                     <Link
-                      key={item.to}
-                      to={item.to}
+                      to="/hire"
                       onClick={() => setActivePanel(null)}
-                      className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium border transition-colors ${
-                        isActive
+                      className={`flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-medium border transition-colors ${
+                        location.pathname === '/hire'
                           ? 'bg-white text-black border-white font-semibold'
                           : 'bg-[#111111] text-zinc-200 hover:text-white hover:bg-[#171717] border-white/5'
                       }`}
                     >
-                      <Icon size={14} className={isActive ? 'text-black' : item.iconColor} />
-                      {item.label}
+                      {isEmployer ? (
+                        <Briefcase
+                          size={14}
+                          className={location.pathname === '/hire' ? 'text-black' : 'text-amber-400'}
+                        />
+                      ) : (
+                        <Users
+                          size={14}
+                          className={location.pathname === '/hire' ? 'text-black' : 'text-amber-400'}
+                        />
+                      )}
+                      {isEmployer ? 'Hire Talent' : 'Talent Network'}
                     </Link>
-                  );
-                })}
-                <Link
-                  to="/hire"
-                  onClick={() => setActivePanel(null)}
-                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium border transition-colors ${
-                    location.pathname === '/hire'
-                      ? 'bg-white text-black border-white font-semibold'
-                      : 'bg-[#111111] text-zinc-200 hover:text-white hover:bg-[#171717] border-white/5'
-                  }`}
-                >
-                  {isEmployer ? (
-                    <Briefcase
-                      size={14}
-                      className={location.pathname === '/hire' ? 'text-black' : 'text-amber-400'}
-                    />
-                  ) : (
-                    <Users
-                      size={14}
-                      className={location.pathname === '/hire' ? 'text-black' : 'text-amber-400'}
-                    />
-                  )}
-                  {isEmployer ? 'Hire Talent' : 'Talent Network'}
-                </Link>
-                <Link
-                  to="/profile"
-                  onClick={() => setActivePanel(null)}
-                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium border transition-colors ${
-                    location.pathname === '/profile' && !location.search.includes('settings=true')
-                      ? 'bg-white text-black border-white font-semibold'
-                      : 'bg-[#111111] text-zinc-200 hover:text-white hover:bg-[#171717] border-white/5'
-                  }`}
-                >
-                  <User
-                    size={14}
-                    className={
-                      location.pathname === '/profile' && !location.search.includes('settings=true')
-                        ? 'text-black'
-                        : 'text-sky-400'
-                    }
-                  />
-                  My Profile
-                </Link>
-                <Link
-                  to="/profile?settings=true"
-                  onClick={() => setActivePanel(null)}
-                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-[#111111] text-zinc-200 hover:text-white hover:bg-[#171717] border border-white/5 transition-colors"
-                >
-                  <Settings size={14} className="text-zinc-400" />
-                  Settings
-                </Link>
-              </div>
-            </motion.div>
-          )}
-
-          {activePanel === 'notifications' && (
-            <motion.div
-              key="panel-notifications"
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18 }}
-              className="p-4 sm:p-5 max-h-[65vh] overflow-y-auto"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
-                  Notifications
-                </h3>
-                <button
-                  onClick={() => setActivePanel('menu')}
-                  className="text-xs text-zinc-400 hover:text-white cursor-pointer"
-                >
-                  Back to Menu
-                </button>
-              </div>
-              <div className="space-y-2">
-                {notifications.length === 0 ? (
-                  <div className="text-center py-6 text-xs text-zinc-400 border border-white/5 rounded-2xl bg-[#111111]">
-                    Welcome to Vyoma! You are logged in as Ayush Kumar.
-                  </div>
-                ) : (
-                  notifications.map((n) => (
-                    <div
-                      key={n.id}
-                      className={`p-3 rounded-2xl border ${
-                        !n.read
-                          ? 'bg-sky-500/10 border-sky-500/20'
-                          : 'bg-[#111111] border-white/5'
+                    <Link
+                      to="/profile"
+                      onClick={() => setActivePanel(null)}
+                      className={`flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-medium border transition-colors ${
+                        location.pathname === '/profile' && !location.search.includes('settings=true')
+                          ? 'bg-white text-black border-white font-semibold'
+                          : 'bg-[#111111] text-zinc-200 hover:text-white hover:bg-[#171717] border-white/5'
                       }`}
                     >
-                      <p className="text-xs text-zinc-200">{n.message}</p>
-                      <span className="text-[10px] text-zinc-500 mt-1 block">
-                        {new Date(n.createdAt).toLocaleDateString()}
-                      </span>
-                    </div>
-                  ))
-                )}
-              </div>
+                      <User
+                        size={14}
+                        className={
+                          location.pathname === '/profile' && !location.search.includes('settings=true')
+                            ? 'text-black'
+                            : 'text-sky-400'
+                        }
+                      />
+                      My Profile
+                    </Link>
+                    <Link
+                      to="/profile?settings=true"
+                      onClick={() => setActivePanel(null)}
+                      className="col-span-2 flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-medium bg-[#111111] text-zinc-200 hover:text-white hover:bg-[#171717] border border-white/5 transition-colors"
+                    >
+                      <Settings size={14} className="text-zinc-400" />
+                      Settings
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <div className="p-4 max-h-[65vh] overflow-y-auto">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-medium text-zinc-400">Recent Alerts</span>
+                    <button
+                      onClick={() => setActivePanel('menu')}
+                      className="text-xs text-zinc-300 hover:text-white cursor-pointer"
+                    >
+                      Back to Menu
+                    </button>
+                  </div>
+                  <div className="space-y-2">
+                    {notifications.length === 0 ? (
+                      <div className="text-center py-6 text-xs text-zinc-400 border border-white/5 rounded-2xl bg-[#111111]">
+                        Welcome to Vyoma! You are logged in as Ayush Kumar.
+                      </div>
+                    ) : (
+                      notifications.map((n) => (
+                        <div
+                          key={n.id}
+                          className={`p-3 rounded-2xl border ${
+                            !n.read
+                              ? 'bg-sky-500/10 border-sky-500/20'
+                              : 'bg-[#111111] border-white/5'
+                          }`}
+                        >
+                          <p className="text-xs text-zinc-200">{n.message}</p>
+                          <span className="text-[10px] text-zinc-500 mt-1 block">
+                            {new Date(n.createdAt).toLocaleDateString()}
+                          </span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
       </motion.nav>
-    </header>
+    </>
   );
 };
 
