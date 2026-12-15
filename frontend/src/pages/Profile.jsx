@@ -384,17 +384,17 @@ const Profile = () => {
 
                   {/* Card 2: Featured Projects */}
                   {currentCardIndex === 2 && (
-                    <div className="glass-panel rounded-[2.5rem] w-full h-full p-8 flex flex-col relative overflow-hidden border border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.6)] overflow-y-auto">
+                    <div className="glass-panel rounded-[2.5rem] w-full h-full p-6 sm:p-7 flex flex-col relative overflow-hidden border border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.6)]">
                       <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#e7dfd3]/60 via-white/30 to-[#c7c2ba]/60"></div>
-                      <h2 className="text-2xl font-bold mb-6 text-center uppercase tracking-widest border-b border-white/10 pb-4 relative z-10">
+                      <h2 className="text-xl sm:text-2xl font-bold mb-4 text-center uppercase tracking-widest border-b border-white/10 pb-3 relative z-10 shrink-0">
                         Core Projects
                       </h2>
-                      <div className="flex flex-col gap-3 relative z-10">
+                      <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-2.5 relative z-10 pr-1">
                         {profileData.projects.map((proj, i) => (
-                          <div key={i} className="p-3.5 bg-white/5 border border-white/10 rounded-2xl">
-                            <div className="text-sm font-bold text-white mb-1">{proj.name}</div>
-                            <div className="text-xs text-[#e7dfd3] mb-1">{proj.role}</div>
-                            <div className="text-[10px] text-gray-400">{proj.tech}</div>
+                          <div key={i} className="p-3 bg-white/5 border border-white/10 rounded-2xl shrink-0">
+                            <div className="text-sm font-bold text-white mb-0.5">{proj.name}</div>
+                            <div className="text-xs text-[#e7dfd3] mb-0.5">{proj.role}</div>
+                            <div className="text-[11px] text-white/65">{proj.tech}</div>
                           </div>
                         ))}
                       </div>
@@ -415,7 +415,7 @@ const Profile = () => {
                           </a>
                         )}
                         {profileData.socials.linkedin && (
-                          <a href={profileData.socials.linkedin} target="_blank" rel="noopener noreferrer" className="p-4 bg-white/5 rounded-2xl hover:bg-[#e7dfd3] hover:text-white transition-colors border border-white/10" title="LinkedIn">
+                          <a href={profileData.socials.linkedin} target="_blank" rel="noopener noreferrer" className="p-4 bg-white/5 rounded-2xl hover:bg-[#e7dfd3] hover:text-black transition-colors border border-white/10" title="LinkedIn">
                             <Briefcase size={24} />
                           </a>
                         )}
