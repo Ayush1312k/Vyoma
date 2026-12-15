@@ -200,7 +200,7 @@ code, pre, .font-mono {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: rgba(0, 0, 0, 0.3);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.38) 55%, rgba(0, 0, 0, 0.56) 100%);
 }
 
 .blob-1,

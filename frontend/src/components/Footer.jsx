@@ -108,9 +108,15 @@ const Footer = () => {
 
   return (
     <>
-      <footer className="w-full border-t border-white/15 bg-transparent py-12 sm:py-16 px-4 sm:px-6 relative z-10 mt-auto">
+      <motion.footer
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full bg-transparent py-12 sm:py-16 px-4 sm:px-6 relative z-10 mt-auto drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
+      >
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10">
             {/* Brand Column */}
             <div className="md:col-span-2 space-y-4">
               <Link to="/" className="inline-flex items-center gap-2.5 group">
@@ -125,7 +131,7 @@ const Footer = () => {
                   Vyoma
                 </span>
               </Link>
-              <p className="text-sm text-zinc-400 max-w-sm leading-relaxed">
+              <p className="text-sm text-white/80 max-w-sm leading-relaxed">
                 Real-time collaborative coding, sandboxed execution, and developer marketplace.
               </p>
             </div>
@@ -133,7 +139,7 @@ const Footer = () => {
             {/* Platform Links */}
             <div>
               <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-3">Platform</h4>
-              <ul className="space-y-2 text-sm text-zinc-400">
+              <ul className="space-y-2 text-sm text-white/80">
                 <li><Link to="/projects" className="hover:text-white transition-colors">Live Rooms</Link></li>
                 <li><Link to="/create" className="hover:text-white transition-colors">Workspace</Link></li>
                 <li><Link to="/marketplace" className="hover:text-white transition-colors">Marketplace</Link></li>
@@ -144,7 +150,7 @@ const Footer = () => {
             {/* Ecosystem Links */}
             <div>
               <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-3">Ecosystem</h4>
-              <ul className="space-y-2 text-sm text-zinc-400">
+              <ul className="space-y-2 text-sm text-white/80">
                 <li><Link to="/hire" className="hover:text-white transition-colors">Talent Network</Link></li>
                 <li><Link to="/chat" className="hover:text-white transition-colors">Messages</Link></li>
                 <li>
@@ -152,7 +158,7 @@ const Footer = () => {
                     onClick={() => setPrivacyOpen(true)}
                     className="hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
-                    <Shield size={13} className="text-zinc-400" /> Privacy Policy
+                    <Shield size={13} className="text-white/80" /> Privacy Policy
                   </button>
                 </li>
                 <li>
@@ -169,12 +175,12 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75">
             <p>© {new Date().getFullYear()} Vyoma. All rights reserved.</p>
             <p>Built by Ayush Kumar</p>
           </div>
         </div>
-      </footer>
+      </motion.footer>
 
       <AnimatePresence>
         {privacyOpen && (

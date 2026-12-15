@@ -57,7 +57,7 @@ function AppContent() {
         <div className="global-torch"></div>
         <div aria-hidden="true" className="home-grain-backdrop" />
         <Navbar />
-        <main className={`relative z-10 flex-grow ${isFullScreenApp ? 'pt-2' : 'pt-4'}`}>
+        <main className={`relative z-10 flex-grow ${isFullScreenApp ? 'pt-14 sm:pt-16' : 'pt-16'}`}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/profile" element={<Profile />} />

@@ -27,6 +27,7 @@ const COLLAPSED_HEIGHT = 36;
 
 const Navbar = () => {
   const [activePanel, setActivePanel] = useState(null); // null | 'menu' | 'notifications'
+  const [headerHidden, setHeaderHidden] = useState(false);
   const [expandedWidth, setExpandedWidth] = useState(400);
   const [expandedHeight, setExpandedHeight] = useState(420);
   const location = useLocation();
@@ -35,6 +36,23 @@ const Navbar = () => {
   const [notifications, setNotifications] = useState([]);
   const navRef = useRef(null);
   const contentRef = useRef(null);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      if (activePanel !== null) {
+        setHeaderHidden(false);
+      } else if (y > 40 && y > lastScrollY.current) {
+        setHeaderHidden(true);
+      } else if (y < lastScrollY.current || y <= 20) {
+        setHeaderHidden(false);
+      }
+      lastScrollY.current = y;
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [activePanel]);
 
   useEffect(() => {
     const updateWidth = () => {
@@ -119,12 +137,20 @@ const Navbar = () => {
   const isExpanded = activePanel !== null;
 
   return (
-    <header className="relative z-50 w-full px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between">
-      {/* Top-Left: Brand Logo (scrolls with page, no menu bar) */}
+    <motion.header
+      initial={false}
+      animate={{
+        y: headerHidden && !isExpanded ? -76 : 0,
+        opacity: headerHidden && !isExpanded ? 0 : 1,
+      }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed top-0 left-0 right-0 z-50 w-full px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between pointer-events-none"
+    >
+      {/* Top-Left: Brand Logo */}
       <Link
         to="/"
         onClick={() => setActivePanel(null)}
-        className="flex items-center gap-2 py-1.5 px-1 group whitespace-nowrap"
+        className="pointer-events-auto flex items-center gap-2 py-1.5 px-1 group whitespace-nowrap drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]"
       >
         <span className="logo-dot-cyan" title="Live Ecosystem" />
         <div className="w-6 h-6 flex items-center justify-center relative shrink-0">
@@ -137,8 +163,8 @@ const Navbar = () => {
         <span className="text-sm font-semibold tracking-tight text-white">Vyoma</span>
       </Link>
 
-      {/* Top-Right: Plain "Menu" text -> Morphing Blurred Menu Panel (scrolls with page) */}
-      <div className="relative h-9 flex items-center justify-end" style={{ width: COLLAPSED_WIDTH }}>
+      {/* Top-Right: Plain "Menu" text -> Morphing Blurred Menu Panel */}
+      <div className="pointer-events-auto relative h-9 flex items-center justify-end" style={{ width: COLLAPSED_WIDTH }}>
         <motion.nav
           ref={navRef}
           aria-label="Main navigation"
@@ -181,7 +207,7 @@ const Navbar = () => {
               className={`ml-auto inline-flex items-center justify-end gap-1.5 text-sm font-medium tracking-wide transition-colors cursor-pointer ${
                 isExpanded
                   ? 'text-xs text-zinc-200 hover:text-white py-1 px-1'
-                  : 'h-9 px-1 text-white/90 hover:text-white'
+                  : 'h-9 px-1 text-white hover:text-white/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]'
               }`}
             >
               <span>{isExpanded ? 'Close' : 'Menu'}</span>
@@ -377,7 +403,7 @@ const Navbar = () => {
           </AnimatePresence>
         </motion.nav>
       </div>
-    </header>
+    </motion.header>
   );
 };
 
