@@ -203,7 +203,7 @@ const Chat = () => {
   const activeChatMessages = (conversations || {})[activeChat] || [];
 
   return (
-    <div className="h-[calc(100vh-64px)] sm:h-[calc(100vh-80px)] flex bg-transparent text-white overflow-hidden relative font-sans">
+    <div className="h-[calc(100vh-64px)] flex bg-transparent text-white overflow-hidden relative font-sans">
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#e7dfd3]/[0.04] rounded-full blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#e7dfd3]/[0.04] rounded-full blur-[100px] pointer-events-none"></div>
 
@@ -323,12 +323,12 @@ const Chat = () => {
                 <div key={msg.id} className={`flex flex-col ${msg.isMe ? 'items-end' : 'items-start'}`}>
                   <div className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl max-w-[85%] sm:max-w-[75%] text-xs leading-relaxed ${
                     msg.isMe 
-                      ? 'bg-[#e7dfd3] text-white rounded-br-none shadow-[0_0_15px_rgba(6,182,212,0.2)]' 
+                      ? 'bg-black/55 backdrop-blur-md text-[#faf8f5] border border-[#e7dfd3]/25 rounded-br-none' 
                       : 'bg-white/10 text-gray-100 rounded-bl-none border border-white/10'
                   }`}>
                     {msg.text}
                   </div>
-                  <span className="text-[9px] text-gray-500 mt-1 px-1">{msg.time}</span>
+                  <span className="text-[9px] text-white/60 mt-1 px-1">{msg.time}</span>
                 </div>
               ))}
               <div ref={chatEndRef} />
