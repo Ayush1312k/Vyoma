@@ -183,6 +183,31 @@ code, pre, .font-mono {
     #000000;
 }
 
+.home-grain-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #070707;
+  background-image:
+    radial-gradient(ellipse 75% 60% at 78% 18%, rgba(214, 198, 174, 0.36) 0%, rgba(196, 178, 152, 0.14) 45%, transparent 72%),
+    radial-gradient(ellipse 70% 60% at 18% 72%, rgba(218, 218, 222, 0.28) 0%, rgba(168, 168, 176, 0.12) 45%, transparent 72%),
+    radial-gradient(ellipse 55% 45% at 50% 42%, rgba(210, 198, 182, 0.16) 0%, transparent 70%),
+    linear-gradient(135deg, #050505 0%, #141414 48%, #070707 100%);
+}
+
+.home-grain-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+
 .blob-1,
 .blob-2,
 .blob-3 {
